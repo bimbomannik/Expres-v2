@@ -126,8 +126,8 @@
       "answer": "Hledané slovo: Opóźnienie / Zpoždění."
     },
     "forPlPlayer": {
-      "prompt": "Opisz partnerowi PO CZESKU pojęcie „PŘESTUP“ (bez użycia słów: přestup, przesiadka, vlak, pociąg).",
-      "answer": "Szukane słowo: Přestup / Przesiadka."
+      "prompt": "Opisz partnerowi PO CZESKU pojęcie „OPÓŹNIENIE / ZPOŽDĚNÍ“ (bez użycia słów: zpoždění, pozdě, minuta, čas).",
+      "answer": "Szukane słowo: Zpoždění / Opóźnienie."
     },
     "bonus": {
       "condition": {
@@ -161,8 +161,8 @@
       "answer": "Hledané slovo: Bilet / Jízdenka."
     },
     "forPlPlayer": {
-      "prompt": "Opisz partnerowi PO CZESKU pojęcie „KUFR / ZAVAZADLO“ (bez użycia słów: kufr, walizka, batoh, plecak).",
-      "answer": "Szukane słowo: Kufr / Walizka."
+      "prompt": "Opisz partnerowi PO CZESKU pojęcie „BILET / JÍZDENKA“ (bez użycia słów: jízdenka, lístek, pokladna, cena).",
+      "answer": "Szukane słowo: Jízdenka / Bilet."
     },
     "bonus": {
       "condition": {
@@ -196,8 +196,8 @@
       "answer": "Porucha trakčního vedení; odjíždí ze 4. nástupiště (zpoždění cca 25 min)."
     },
     "forPlPlayer": {
-      "prompt": "Przeczytaj komunikat ČD: „Rychlík do stanice Brno hlavní nádraží mimořádně zastaví u třetího nástupiště, první a druhý vůz jsou řazeny na konci soupravy.“ Pytanie: Gdzie znajduje się 1. i 2. wagon i przy którym peronie staje pociąg?",
-      "answer": "Wagony 1 i 2 są na końcu składu; pociąg zatrzymuje się przy 3. peronie."
+      "prompt": "Przeczytaj komunikat ČD: „Rychlík do stanice Brno hlavní nádraží z důvodu poruchy trakčního vedení odjede ze čtvrtého nástupiště se zpožděním přibližně dvacet pět minut.“ Pytanie: Dlaczego pociąg ma opóźnienie i z którego peronu odjeżdża?",
+      "answer": "Awaria sieci trakcyjnej; odjeżdża z 4. peronu (opóźnienie ok. 25 min)."
     },
     "bonus": {
       "condition": {
@@ -225,13 +225,13 @@
       "answer": "A) zapłacić (zaprosić = pozvat, zamknąć = zavřít)"
     },
     "forPlPlayer": {
-      "prompt": "Uzupełnij brakujące słowo w czeskim zdaniu przy kasie: „Prosím jednu zpáteční ______ do Ostravy s místenkou.“",
+      "prompt": "Uzupełnij brakujące słowo w czeskim zdaniu w wagonie restauracyjnym: „Prosím účet, mohu ______ kartou?“",
       "options": [
-        "A) jízdenku",
-        "B) jídelnu",
-        "C) jízdu"
+        "A) zaplatit",
+        "B) zapálit",
+        "C) zamknout"
       ],
-      "answer": "A) jízdenku (jídelna = stołówka, jízda = przejazd)"
+      "answer": "A) zaplatit (zapálit = zapalić, zamknout = zamknąć)"
     },
     "bonus": {
       "condition": {
