@@ -1,0 +1,96 @@
+[
+  {
+    "id": "ch_ostrava_01",
+    "module": "ostrava",
+    "mode": "shared",
+    "type": "clues",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "MÍSTO NA 3 NÁPOVĚDY (čti postupně od 1. k 3.): Poznej toto známé ostravské místo.",
+      "pl": "MIEJSCE W 3 PODPOWIEDZIACH (czytaj po kolei od 1. do 3.): Zgadnij to znane miejsce w Ostrawie."
+    },
+    "clues": {
+      "cz": [
+        "1. Vzniklo v 19. století a místní mu dnes přezdívají „Hradčany průmyslu“.",
+        "2. Dominantou jsou obří rezavé vysoké pece a vyhlídková věž Bolt Tower.",
+        "3. Každé léto se tu koná festival Colours of Ostrava."
+      ],
+      "pl": [
+        "1. Powstało w XIX wieku i nazywane jest „przemysłowymi Hradczanami“.",
+        "2. Dominują tu wielkie zardzewiałe piece hutnicze i wieża widokowa Bolt Tower.",
+        "3. Co lato odbywa się tu festiwal Colours of Ostrava."
+      ]
+    },
+    "answerHint": {
+      "cz": "Dolní oblast Vítkovice (DOV).",
+      "pl": "Dolní oblast Vítkovice (Dolne Witkowice)."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Uhodnutí hned na 1. nápovědu.",
+        "pl": "Odgadnięcie od razu po 1. podpowiedzi."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_ostrava_02",
+    "module": "ostrava",
+    "mode": "tandem",
+    "type": "slang",
+    "timerSec": 60,
+    "forCzPlayer": {
+      "prompt": "Co znamená v polském Slezsku a v polštině slangové slovo „ogarnąć“ (např. „Muszę to ogarnąć przed odjazdem“)?",
+      "options": [
+        "A) Zabalit si svačinu.",
+        "B) Zařídit to / dát to dohromady / zvládnout.",
+        "C) Vystoupit o stanici dřív."
+      ],
+      "answer": "B) Zařídit to / dát to dohromady / zvládnout."
+    },
+    "forPlPlayer": {
+      "prompt": "Co oznacza w ostrawskiej gwarze zdanie: „Rožni v kupé, bo tu je tma jak v pytlu!“?",
+      "options": [
+        "A) Otwórz okno w przedziale.",
+        "B) Zapal światło w przedziale.",
+        "C) Zamknij drzwi na klucz."
+      ],
+      "answer": "B) Zapal światło w przedziale. (rožnout = rozsvítit)"
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Odpověz správně ještě před přečtením možností A/B/C.",
+        "pl": "Odpowiedz poprawnie przed przeczytaniem opcji A/B/C."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_ostrava_03",
+    "module": "ostrava",
+    "mode": "shared",
+    "type": "intruder",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "VETŘELEC (Železnice kolem Ostravy): Která z těchto 4 stanic NELEŽÍ v České republice? „Bohumín, Dětmarovice, Chałupki, Karviná“.",
+      "pl": "INTRUZ (Kolej wokół Ostrawy): Która z tych 4 stacji NIE LEŻY w Czechach? „Bohumín, Dětmarovice, Chałupki, Karviná“."
+    },
+    "answerHint": {
+      "cz": "Chałupki (první stanice už v Polsku hned za řekou Odrou od Bohumína).",
+      "pl": "Chałupki (pierwsza stacja już po polskiej stronie za Odrą)."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Do 30 s a řekni, která řeka tam tvoří hranici (Odra).",
+        "pl": "W 30 s i podaj rzekę tworzącą tam granicę (Odra)."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  }
+]

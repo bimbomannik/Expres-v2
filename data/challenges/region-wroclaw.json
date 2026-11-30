@@ -1,0 +1,63 @@
+[
+  {
+    "id": "ch_wroclaw_01",
+    "module": "wroclaw",
+    "mode": "shared",
+    "type": "estimate",
+    "timerSec": 60,
+    "targetNumber": 1000,
+    "tolerancePct": 25,
+    "prompt": {
+      "cz": "TIPNI ČÍSLO: Kolik malých bronzových trpaslíků (krasnali) je dnes zhruba rozmístěno po celé Wrocławi? (Coop: ±25 %, Duel: bližší vyhrává.)",
+      "pl": "ZGADNIJ LICZBĘ: Ile małych brązowych krasnali jest dziś mniej więcej rozmieszczonych po całym Wrocławiu? (Coop: ±25%, Duel: wygrywa bliższy.)"
+    },
+    "answerHint": {
+      "cz": "Přes 1 000 krasnali (každým rokem přibývají další, vč. těch u nádraží Wrocław Główny).",
+      "pl": "Ponad 1 000 krasnali (co roku przybywają nowe, m.in. przy dworcu Wrocław Główny)."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Trefa do ±10 % (900–1100).",
+        "pl": "Trafienie w ±10% (900–1100)."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_wroclaw_02",
+    "module": "wroclaw",
+    "mode": "shared",
+    "type": "sync",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "SYNCHRONIZACE MYSLI: Oba hráči napíšou tajně 5 slov spojených s městem „WROCŁAW“ (nebo čekáním na jeho nádraží). Potřebujete aspoň 2 shody.",
+      "pl": "SYNCHRONIZACJA MYŚLI: Obaj gracze zapisują tajnie 5 słów związanych z miastem „WROCŁAW“ (lub dworcem). Potrzebujecie minimum 2 trafień."
+    },
+    "answerHint": {
+      "cz": "Např. trpaslík/krasnal, Odra, mosty, Rynek, noc, nádraží/dworzec, ZOO...",
+      "pl": "Np. krasnal, Odra, mosty, Rynek, noc, dworzec, ZOO..."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "3 a více shodných slov.",
+        "pl": "3 lub więcej wspólnych słów."
+      },
+      "reward": {
+        "money": 1
+      }
+    },
+    "solo1v1": {
+      "timerSec": 30,
+      "prompt": {
+        "cz": "SÓLO 1v1 (Pravda/Mýtus): „Nádraží Wrocław Główny vypadá zvenku jako novogotický pohádkový zámek a má dodnes původní historickou halu z 19. století.“",
+        "pl": "SOLO 1v1 (Prawda/Mit): „Dworzec Wrocław Główny z zewnątrz przypomina neogotycki zamek z XIX wieku.“"
+      },
+      "answerHint": {
+        "cz": "PRAVDA! Bylo postaveno v letech 1855–1857 v novogotickém stylu.",
+        "pl": "PRAWDA! Wybudowano go w latach 1855–1857 w stylu neogotyckim."
+      }
+    }
+  }
+]

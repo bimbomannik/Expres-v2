@@ -1,0 +1,336 @@
+[
+  {
+    "id": "route_1a",
+    "duelPairId": "pair_1",
+    "totalSteps": 11,
+    "moveCount": 10,
+    "waitCount": 1,
+    "shopCount": 3,
+    "eventCount": 6,
+    "name": {
+      "cz": "Denní expres: Lanškroun → Warszawa Centralna",
+      "pl": "Ekspres dzienny: Lanškroun → Warszawa Centralna"
+    },
+    "regionalModules": ["ostrava", "warszawa"],
+    "steps": [
+      {
+        "stepIndex": 0,
+        "kind": "start",
+        "stationId": "lanskroun",
+        "hasEvent": true,
+        "eventCategory": "station",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "day",
+        "note": {
+          "cz": "Startovní nádražní event před odjezdem.",
+          "pl": "Startowe wydarzenie na dworcu przed odjazdem."
+        }
+      },
+      {
+        "stepIndex": 1,
+        "kind": "move",
+        "stationId": "rudoltice_v_cechach",
+        "hasEvent": false,
+        "checkSlip": true,
+        "hasShop": false,
+        "timeOfDay": "day",
+        "note": {
+          "cz": "Přestup z osobáku na rychlík — kontrola Skluzu.",
+          "pl": "Przesiadka z pociągu osobowego na pośpieszny — kontrola Poślizgu."
+        }
+      },
+      {
+        "stepIndex": 2,
+        "kind": "move",
+        "stationId": "zabreh_na_morave",
+        "hasEvent": true,
+        "eventCategory": "train_day",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "day"
+      },
+      {
+        "stepIndex": 3,
+        "kind": "move",
+        "stationId": "olomouc_hl_n",
+        "hasEvent": false,
+        "checkSlip": false,
+        "hasShop": true,
+        "timeOfDay": "day"
+      },
+      {
+        "stepIndex": 4,
+        "kind": "move",
+        "stationId": "ostrava_svinov",
+        "hasEvent": true,
+        "eventCategory": "train_day",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "day"
+      },
+      {
+        "stepIndex": 5,
+        "kind": "move",
+        "stationId": "bohumin",
+        "hasEvent": false,
+        "checkSlip": false,
+        "hasShop": true,
+        "timeOfDay": "day"
+      },
+      {
+        "stepIndex": 6,
+        "kind": "hub_wait",
+        "stationId": "bohumin",
+        "hasEvent": true,
+        "eventCategory": "hub_wait",
+        "fixedEventId": "evt_hub_bohumin_shunting",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "day",
+        "note": {
+          "cz": "Povinné čekání (1 kolo): přepřah lokomotivy a výměna přímých vagónů směr Warszawa.",
+          "pl": "Obowiązkowy postój (1 tura): zmiana lokomotywy i manewry wagonów w stronę Warszawy."
+        }
+      },
+      {
+        "stepIndex": 7,
+        "kind": "switch",
+        "hasEvent": false,
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "day",
+        "branches": [
+          {
+            "stationId": "chalupki",
+            "hasEvent": false,
+            "risk": "calm",
+            "note": {
+              "cz": "Klidná hraniční větev bez eventu.",
+              "pl": "Spokojna trasa graniczna bez wydarzenia."
+            }
+          },
+          {
+            "stationId": "zebrzydowice",
+            "hasEvent": true,
+            "eventCategory": "border",
+            "risk": "risky",
+            "rewardOnSuccess": {
+              "money": 1
+            },
+            "note": {
+              "cz": "Riziková hraniční větev (⚡) s odměnou +1 Peníz při úspěchu.",
+              "pl": "Ryzykowna trasa graniczna (⚡) z nagrodą +1 Moneta przy sukcesie."
+            }
+          }
+        ]
+      },
+      {
+        "stepIndex": 8,
+        "kind": "move",
+        "stationId": "katowice",
+        "hasEvent": false,
+        "checkSlip": true,
+        "hasShop": true,
+        "timeOfDay": "day",
+        "note": {
+          "cz": "Velký uzel — přestup (kontrola Skluzu) a obchod.",
+          "pl": "Duży węzeł — przesiadka (kontrola Poślizgu) i sklep."
+        }
+      },
+      {
+        "stepIndex": 9,
+        "kind": "move",
+        "stationId": "zawiercie",
+        "hasEvent": true,
+        "eventCategory": "train_day",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "day"
+      },
+      {
+        "stepIndex": 10,
+        "kind": "move",
+        "stationId": "warszawa_zachodnia",
+        "hasEvent": true,
+        "eventCategory": "station",
+        "fixedEventId": "evt_station_warszawa_zachodnia",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "day",
+        "note": {
+          "cz": "Předcílový chyták: zmatek varšavských nádraží.",
+          "pl": "Pułapka przed metą: zamieszanie z warszawskimi dworcami."
+        }
+      },
+      {
+        "stepIndex": 11,
+        "kind": "goal",
+        "stationId": "warszawa_centralna",
+        "hasEvent": false,
+        "checkSlip": true,
+        "hasShop": false,
+        "timeOfDay": "day",
+        "note": {
+          "cz": "Cílová stanice — závěrečná kontrola Skluzu.",
+          "pl": "Stacja docelowa — końcowa kontrola Poślizgu."
+        }
+      }
+    ]
+  },
+  {
+    "id": "route_1b",
+    "duelPairId": "pair_1",
+    "totalSteps": 11,
+    "moveCount": 10,
+    "waitCount": 1,
+    "shopCount": 3,
+    "eventCount": 6,
+    "name": {
+      "cz": "Noční spoj: Gdańsk Główny → Ostrava hl. n.",
+      "pl": "Pociąg nocny: Gdańsk Główny → Ostrava hl. n."
+    },
+    "regionalModules": ["gdansk", "wroclaw", "ostrava"],
+    "steps": [
+      {
+        "stepIndex": 0,
+        "kind": "start",
+        "stationId": "gdansk_glowny",
+        "hasEvent": true,
+        "eventCategory": "station",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "night",
+        "note": {
+          "cz": "Večerní startovní nádražní event.",
+          "pl": "Wieczorne startowe wydarzenie na dworcu."
+        }
+      },
+      {
+        "stepIndex": 1,
+        "kind": "move",
+        "stationId": "tczew",
+        "hasEvent": true,
+        "eventCategory": "train_night",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "night"
+      },
+      {
+        "stepIndex": 2,
+        "kind": "move",
+        "stationId": "bydgoszcz_glowna",
+        "hasEvent": false,
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "night"
+      },
+      {
+        "stepIndex": 3,
+        "kind": "move",
+        "stationId": "poznan_glowny",
+        "hasEvent": false,
+        "checkSlip": false,
+        "hasShop": true,
+        "timeOfDay": "night"
+      },
+      {
+        "stepIndex": 4,
+        "kind": "move",
+        "stationId": "leszno",
+        "hasEvent": true,
+        "eventCategory": "train_night",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "night"
+      },
+      {
+        "stepIndex": 5,
+        "kind": "move",
+        "stationId": "wroclaw_glowny",
+        "hasEvent": false,
+        "checkSlip": true,
+        "hasShop": true,
+        "timeOfDay": "night",
+        "note": {
+          "cz": "Velký uzel — noční přestup (kontrola Skluzu) a obchod.",
+          "pl": "Duży węzeł — nocna przesiadka (kontrola Poślizgu) i sklep."
+        }
+      },
+      {
+        "stepIndex": 6,
+        "kind": "hub_wait",
+        "stationId": "wroclaw_glowny",
+        "hasEvent": true,
+        "eventCategory": "hub_wait",
+        "fixedEventId": "evt_hub_wroclaw_night",
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "night",
+        "note": {
+          "cz": "Povinné čekání (1 hutné noční kolo): 4 hodiny v noci na nádraží před ranním vlakem.",
+          "pl": "Obowiązkowy postój (1 intensywna nocna tura): 4 godziny w nocy na dworcu przed porannym pociągiem."
+        }
+      },
+      {
+        "stepIndex": 7,
+        "kind": "move",
+        "stationId": "opole_glowne",
+        "hasEvent": false,
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "morning"
+      },
+      {
+        "stepIndex": 8,
+        "kind": "move",
+        "stationId": "kedzierzyn_kozle",
+        "hasEvent": true,
+        "eventCategory": "station",
+        "checkSlip": true,
+        "hasShop": false,
+        "timeOfDay": "morning",
+        "note": {
+          "cz": "Přestup směr hranice — kontrola Skluzu.",
+          "pl": "Przesiadka w stronę granicy — kontrola Poślizgu."
+        }
+      },
+      {
+        "stepIndex": 9,
+        "kind": "move",
+        "stationId": "raciborz",
+        "hasEvent": false,
+        "checkSlip": false,
+        "hasShop": false,
+        "timeOfDay": "morning"
+      },
+      {
+        "stepIndex": 10,
+        "kind": "move",
+        "stationId": "bohumin",
+        "hasEvent": true,
+        "eventCategory": "border",
+        "checkSlip": false,
+        "hasShop": true,
+        "timeOfDay": "morning",
+        "note": {
+          "cz": "Hraniční uzel PL/CZ — kontrola jízdenek a obchod.",
+          "pl": "Węzeł graniczny PL/CZ — kontrola biletów i sklep."
+        }
+      },
+      {
+        "stepIndex": 11,
+        "kind": "goal",
+        "stationId": "ostrava_hl_n",
+        "hasEvent": false,
+        "checkSlip": true,
+        "hasShop": false,
+        "timeOfDay": "morning",
+        "note": {
+          "cz": "Cílová stanice — závěrečná kontrola Skluzu.",
+          "pl": "Stacja docelowa — końcowa kontrola Poślizgu."
+        }
+      }
+    ]
+  }
+]

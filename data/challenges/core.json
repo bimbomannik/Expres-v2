@@ -1,0 +1,464 @@
+[
+  {
+    "id": "ch_core_01",
+    "module": "core",
+    "mode": "tandem",
+    "type": "idiom",
+    "timerSec": 60,
+    "forCzPlayer": {
+      "prompt": "Co znamená polské pořekadlo: „Nie mój cyrk, nie moje małpy“?",
+      "options": [
+        "A) To není můj problém / do toho se nepletu.",
+        "B) Než začneš cestovat, sbal si kufr.",
+        "C) V cizím městě se nikdy neztratíš."
+      ],
+      "answer": "A) To není můj problém / do toho se nepletu."
+    },
+    "forPlPlayer": {
+      "prompt": "Co oznacza czeskie powiedzenie: „Mít máslo na hlavě“?",
+      "options": [
+        "A) Mieć bardzo dużo szczęścia w podróży.",
+        "B) Mieć coś na sumieniu / nie być bez winy.",
+        "C) Zapomnieć wziąć jedzenia do pociągu."
+      ],
+      "answer": "B) Mieć coś na sumieniu / nie być bez winy."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Odpověz správně ještě před přečtením možností A/B/C.",
+        "pl": "Odpowiedz poprawnie przed przeczytaniem opcji A/B/C."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_02",
+    "module": "core",
+    "mode": "tandem",
+    "type": "idiom",
+    "timerSec": 60,
+    "forCzPlayer": {
+      "prompt": "Co znamená polské rčení: „Bułka z masłem“?",
+      "options": [
+        "A) Dražší snídaně v jídelním voze.",
+        "B) Brnkačka / úplná hračka.",
+        "C) Těsný přestup na poslední chvíli."
+      ],
+      "answer": "B) Brnkačka / úplná hračka."
+    },
+    "forPlPlayer": {
+      "prompt": "Co oznacza czeski zwrot: „Ujet mu vlak“ (w przenośni)?",
+      "options": [
+        "A) Spóźnić się na pociąg dosłownie o minutę.",
+        "B) Stracić dobrą okazję / zostać w tyle z czasem.",
+        "C) Wsiąść do złego wagonu."
+      ],
+      "answer": "B) Stracić dobrą okazję / zostać w tyle z czasem."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Odpověz správně ještě před přečtením možností A/B/C.",
+        "pl": "Odpowiedz poprawnie przed przeczytaniem opcji A/B/C."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_03",
+    "module": "core",
+    "mode": "tandem",
+    "type": "false_friend",
+    "timerSec": 30,
+    "forCzPlayer": {
+      "prompt": "Přelož do češtiny, co znamená tato polská věta: „Kupiłem czerstwy chleb w sklepie.“",
+      "answer": "Koupil jsem starý/oschlý chleba v obchodě. (czerstwy = starý/oschlý; sklep = obchod)"
+    },
+    "forPlPlayer": {
+      "prompt": "Przetłumacz na polski, co dokładnie znaczy czeskie zdanie: „Hledal jsem čerstvý chléb ve sklepě.“",
+      "answer": "Szukałem świeżego chleba w piwnicy. (čerstvý = świeży; sklep = piwnica)"
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Vysvětli i přesný opačný význam obou záludných slov v druhém jazyce.",
+        "pl": "Wyjaśnij też dokładne odwrotne znaczenie obu podchwytliwych słów w drugim języku."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_04",
+    "module": "core",
+    "mode": "tandem",
+    "type": "false_friend",
+    "timerSec": 30,
+    "forCzPlayer": {
+      "prompt": "Co se stalo v polské větě: „W kwietniu szukałem na peronie swojego plecaka.“?",
+      "answer": "V dubnu jsem na nástupišti hledal svůj batoh. (kwiecień = duben; szukać = hledat)"
+    },
+    "forPlPlayer": {
+      "prompt": "Co się wydarzyło w czeskim zdaniu: „V květnu jsem cítil divný zápach u záchodu.“?",
+      "answer": "W maju czułem dziwny smród koło toalety. (květen = maj; zápach = smród; záchod = toaleta)"
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Řekni polsky svůj měsíc narození a přidej jednu celou větu se slovem „szukać“.",
+        "pl": "Powiedz po czesku swój miesiąc urodzenia i ułóż jedno zdanie ze słowem „záchod“ albo „hledat“."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_05",
+    "module": "core",
+    "mode": "tandem",
+    "type": "tandem_taboo",
+    "timerSec": 60,
+    "forCzPlayer": {
+      "prompt": "Popiš partnerovi POLSKY pojem „ZPOŽDĚNÍ“ (bez použití slov: opóźnienie, późno, minuta, czas).",
+      "answer": "Hledané slovo: Opóźnienie / Zpoždění."
+    },
+    "forPlPlayer": {
+      "prompt": "Opisz partnerowi PO CZESKU pojęcie „PŘESTUP“ (bez użycia słów: přestup, przesiadka, vlak, pociąg).",
+      "answer": "Szukane słowo: Přestup / Przesiadka."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Partner uhodne do 30 sekund.",
+        "pl": "Partner zgadnie w 30 sekund."
+      },
+      "reward": {
+        "money": 1
+      }
+    },
+    "solo1v1": {
+      "timerSec": 30,
+      "prompt": {
+        "cz": "SÓLO 1v1 (Vetřelec): Které z těchto polských slov NEZNAMENÁ dopravní prostředek? „pociąg, tramwaj, dworzec, autokar“.",
+        "pl": "SOLO 1v1 (Intruz): Które z tych czeskich słów NIE OZNACZA środka transportu? „vlak, tramvaj, nádraží, autobus“."
+      },
+      "answerHint": {
+        "cz": "dworzec (= nádraží).",
+        "pl": "nádraží (= dworzec)."
+      }
+    }
+  },
+  {
+    "id": "ch_core_06",
+    "module": "core",
+    "mode": "tandem",
+    "type": "tandem_taboo",
+    "timerSec": 60,
+    "forCzPlayer": {
+      "prompt": "Popiš partnerovi POLSKY pojem „JÍZDENKA“ (bez použití slov: bilet, lístek, pokladna, cena).",
+      "answer": "Hledané slovo: Bilet / Jízdenka."
+    },
+    "forPlPlayer": {
+      "prompt": "Opisz partnerowi PO CZESKU pojęcie „KUFR / ZAVAZADLO“ (bez użycia słów: kufr, walizka, batoh, plecak).",
+      "answer": "Szukane słowo: Kufr / Walizka."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Partner uhodne do 30 sekund.",
+        "pl": "Partner zgadnie w 30 sekund."
+      },
+      "reward": {
+        "money": 1
+      }
+    },
+    "solo1v1": {
+      "timerSec": 30,
+      "prompt": {
+        "cz": "SÓLO 1v1 (Seřaď): Seřaď tyto polské vlaky od nejpomalejšího po nejrychlejší kategorii: EIP (Pendolino), Regio (osobák), IC.",
+        "pl": "SOLO 1v1 (Ułóż): Ułóż te czeskie kategorie pociągów od najwolniejszego do najszybszego: EC/SC, Os (osobní), R (rychlík)."
+      },
+      "answerHint": {
+        "cz": "Regio → IC → EIP (Pendolino).",
+        "pl": "Os → R → EC/SC."
+      }
+    }
+  },
+  {
+    "id": "ch_core_07",
+    "module": "core",
+    "mode": "tandem",
+    "type": "station_sign",
+    "timerSec": 60,
+    "forCzPlayer": {
+      "prompt": "Přečti si hlášení PKP: „Pociąg TLK do stacji Kraków Główny z powodu awarii sieci trakcyjnej odjedzie z peronu czwartego z opóźnieniem około dwudziestu pięciu minut.“ Otázka: Proč má vlak zpoždění a z kolikátého nástupiště jede?",
+      "answer": "Porucha trakčního vedení; odjíždí ze 4. nástupiště (zpoždění cca 25 min)."
+    },
+    "forPlPlayer": {
+      "prompt": "Przeczytaj komunikat ČD: „Rychlík do stanice Brno hlavní nádraží mimořádně zastaví u třetího nástupiště, první a druhý vůz jsou řazeny na konci soupravy.“ Pytanie: Gdzie znajduje się 1. i 2. wagon i przy którym peronie staje pociąg?",
+      "answer": "Wagony 1 i 2 są na końcu składu; pociąg zatrzymuje się przy 3. peronie."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Do 30 sekund a bez jediného zaváhání v číslech.",
+        "pl": "W 30 sekund i bez pomyłki w liczbach."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_08",
+    "module": "core",
+    "mode": "tandem",
+    "type": "dialogue",
+    "timerSec": 60,
+    "forCzPlayer": {
+      "prompt": "Doplň chybějící slovo do polské věty v jídelním voze: „Poproszę rachunek, czy mogę ______ kartą?“",
+      "options": [
+        "A) zapłacić",
+        "B) zaprosić",
+        "C) zamknąć"
+      ],
+      "answer": "A) zapłacić (zaprosić = pozvat, zamknąć = zavřít)"
+    },
+    "forPlPlayer": {
+      "prompt": "Uzupełnij brakujące słowo w czeskim zdaniu przy kasie: „Prosím jednu zpáteční ______ do Ostravy s místenkou.“",
+      "options": [
+        "A) jízdenku",
+        "B) jídelnu",
+        "C) jízdu"
+      ],
+      "answer": "A) jízdenku (jídelna = stołówka, jízda = przejazd)"
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Doplň správné slovo ještě před přečtením možností A/B/C.",
+        "pl": "Uzupełnij poprawne słowo przed przeczytaniem opcji A/B/C."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_09",
+    "module": "core",
+    "mode": "shared",
+    "type": "sort",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "Seřaď tato 4 města od SEVERU k JIHU: Katowice, Gdańsk, Wrocław, Olomouc.",
+      "pl": "Ułóż te 4 miasta z PÓŁNOCY na POŁUDNIE: Katowice, Gdańsk, Wrocław, Olomouc."
+    },
+    "answerHint": {
+      "cz": "1. Gdańsk (~54,3° N), 2. Wrocław (~51,1° N), 3. Katowice (~50,2° N), 4. Olomouc (~49,6° N).",
+      "pl": "1. Gdańsk (~54,3° N), 2. Wrocław (~51,1° N), 3. Katowice (~50,2° N), 4. Olomouc (~49,6° N)."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Seřaď správně do 30 sekund.",
+        "pl": "Ułóż poprawnie w 30 sekund."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_10",
+    "module": "core",
+    "mode": "shared",
+    "type": "sort",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "Seřaď tato 4 města podle počtu obyvatel od NEJVĚTŠÍHO po NEJMENŠÍ: Praha, Varšava, Katowice, Ostrava.",
+      "pl": "Ułóż te 4 miasta według liczby mieszkańców od NAJWIĘKSZEGO do NAJMNIEJSZEGO: Praga, Warszawa, Katowice, Ostrawa."
+    },
+    "answerHint": {
+      "cz": "1. Varšava (~1,86 mil.), 2. Praha (~1,38 mil.), 3. Ostrava (~285 tis.), 4. Katowice (~279 tis.).",
+      "pl": "1. Warszawa (~1,86 mln), 2. Praga (~1,38 mln), 3. Ostrawa (~285 tys.), 4. Katowice (~279 tys.)."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Seřaď správně do 30 sekund.",
+        "pl": "Ułóż poprawnie w 30 sekund."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_11",
+    "module": "core",
+    "mode": "shared",
+    "type": "estimate",
+    "timerSec": 60,
+    "targetNumber": 670,
+    "tolerancePct": 25,
+    "prompt": {
+      "cz": "TIPNI ČÍSLO: Kolik kilometrů po železnici je z Prahy hl. n. do Varšavy Centralne přes Ostravu a Bohumín? (Coop: tolerance ±25 %, Duel: bližší vyhrává.)",
+      "pl": "ZGADNIJ LICZBĘ: Ile kilometrów koleją dzieli Pragę (Praha hl. n.) od Warszawy Centralnej przez Ostrawę i Bohumín? (Coop: ±25%, Duel: wygrywa bliższy.)"
+    },
+    "answerHint": {
+      "cz": "Cca 670 km (Praha–Ostrava cca 356 km + Bohumín–Varšava přes Katowice/CMK cca 314 km).",
+      "pl": "Około 670 km (zależnie od wariantu przez Katowice/CMK)."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Trefa do ±10 % od přesné hodnoty (cca 603–737 km).",
+        "pl": "Trafienie w granicach ±10% (ok. 603–737 km)."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_12",
+    "module": "core",
+    "mode": "shared",
+    "type": "estimate",
+    "timerSec": 60,
+    "targetNumber": 250,
+    "tolerancePct": 25,
+    "prompt": {
+      "cz": "TIPNI ČÍSLO: Jaká je maximální provozní rychlost polského vlaku Pendolino (ED250) v km/h na trati CMK? (Coop: ±25 %, Duel: bližší vyhrává.)",
+      "pl": "ZGADNIJ LICZBĘ: Jaka jest maksymalna prędkość konstrukcyjna/eksploatacyjna polskiego Pendolino (ED250) w km/h? (Coop: ±25%, Duel: bliższy wygrywa.)"
+    },
+    "answerHint": {
+      "cz": "250 km/h (konstrukční rychlost; v běžném provozu jezdí 200 km/h).",
+      "pl": "250 km/h (konstrukcyjna; w normalnym ruchu na CMK jedzie 200 km/h)."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Trefa do ±10 % (225–275 km/h) nebo přesné uvedení i provozní rychlosti 200 km/h.",
+        "pl": "Trafienie w ±10% (225–275 km/h) lub podanie też prędkości 200 km/h."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_13",
+    "module": "core",
+    "mode": "shared",
+    "type": "intruder",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "VETŘELEC: Jedno z těchto 4 polských jídel není polévka. Které to je a co je to ve skutečnosti? „Żurek, Barszcz, Bigos, Rosół“.",
+      "pl": "INTRUZ: Jedno z tych 4 czeskich dań NIE jest zupą. Które to jest i co to właściwie jest? „Kulajda, Česnečka, Svíčková, Zelňačka“."
+    },
+    "answerHint": {
+      "cz": "Bigos (dušené zelí s masem a klobásou — ne polévka).",
+      "pl": "Svíčková (mięso w kremowym sosie z knedlikiem — nie zupa)."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Řekni přesně z čeho se vetřelec dělá a přelož názvy zbylých 3 polévek.",
+        "pl": "Powiedz dokładnie z czego robi się intruza i przetłumacz pozostałe 3 zupy."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_14",
+    "module": "core",
+    "mode": "shared",
+    "type": "true_false",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "PRAVDA NEBO MÝTUS? „Česká republika má nejhustší železniční síť v Evropě (na km²), dokonce hustší než Polsko.“",
+      "pl": "PRAWDA CZY MIT? „Czechy mają jedną z najgęstszych sieci kolejowych w Europie (na km²), gęstszą niż Polska.“"
+    },
+    "answerHint": {
+      "cz": "PRAVDA! ČR má cca 120 m tratí na km² (top 2 v EU spolu se Švýcarskem/Lucemburskem), Polsko má zhruba poloviční hustotu.",
+      "pl": "PRAWDA! Czechy mają ok. 120 m linii na km², znacznie gęstszą sieć niż Polska."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Správná odpověď do 30 sekund + odhad proč (průmysl / lokálky Rakouska-Uherska).",
+        "pl": "Poprawna odpowiedź w 30 s + wyjaśnienie dlaczego (gęste lokalne linie)."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_core_15",
+    "module": "core",
+    "mode": "shared",
+    "type": "sync",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "SYNCHRONIZACE MYSLI: Oba hráči napíšou tajně 5 slov spojených s tématem „CESTA NOČNÍM VLAKEM“. Pro postup potřebujete aspoň 2 shody (jazyk nerozhoduje).",
+      "pl": "SYNCHRONIZACJA MYŚLI: Obaj gracze zapisują tajnie 5 słów związanych z tematem „NOCNA PODRÓŻ POCIĄGIEM“. Do przejścia potrzebujecie minimum 2 trafienia."
+    },
+    "answerHint": {
+      "cz": "Např. kupé/przedział, tma/noc, káva/kawa, polštář/poduszka, průvodčí/konduktor, chrápání...",
+      "pl": "Np. przedział, noc, kawa, poduszka, konduktor, chrapanie..."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "3 a více shodných slov mezi hráči.",
+        "pl": "3 lub więcej wspólnych słów między graczami."
+      },
+      "reward": {
+        "money": 1
+      }
+    },
+    "solo1v1": {
+      "timerSec": 30,
+      "prompt": {
+        "cz": "SÓLO 1v1 (Pravda/Mýtus): „V Polsku mají vlaky na hlavní trati mezi Katowicemi a Varšavou (CMK) tak rovnou trať, že tam jezdí bez jediné ostré zatáčky přes 200 km.“ Pravda, nebo mýtus?",
+        "pl": "SOLO 1v1 (Prawda/Mit): „Na polskiej linii CMK między Katowicami a Warszawą pociągi jadą z prędkością nawet 200 km/h.“ Prawda czy mit?"
+      },
+      "answerHint": {
+        "cz": "PRAVDA — Centralna Magistrala Kolejowa (CMK) je nejrychlejší polský koridor.",
+        "pl": "PRAWDA — CMK to najszybszy polski korytarz kolejowy."
+      }
+    }
+  },
+  {
+    "id": "ch_core_16",
+    "module": "core",
+    "mode": "shared",
+    "type": "activity",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "PANTOMIMA / KRESLENÍ (Coop/Tým): Předveď nebo nakresli situaci „PRŮVODČÍ KONTROLUJE LÍSTEK A TY HO HLEDÁŠ PO VŠECH KAPSÁCH“.",
+      "pl": "PANTOMIMA / RYSOWANIE (Coop/Drużyna): Pokaż lub narysuj sytuację „KONDUKTOR SPRAWDZA BILET, A TY SZUKASZ GO PO WSZYSTKICH KIESZENIACH“."
+    },
+    "answerHint": {
+      "cz": "Hledání ztracené jízdenky před průvodčím.",
+      "pl": "Szukanie zgubionego biletu przed konduktorem."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Partner uhodne do 30 sekund.",
+        "pl": "Partner zgadnie w 30 sekund."
+      },
+      "reward": {
+        "money": 1
+      }
+    },
+    "solo1v1": {
+      "timerSec": 30,
+      "prompt": {
+        "cz": "SÓLO 1v1 (Seřaď): Seřaď tato 4 čísla podle času od nejkratšího po nejdelší: půl hodiny, 25 minut, čtvrt hodiny, 40 minut.",
+        "pl": "SOLO 1v1 (Vetřelec): Které z těchto 4 měst NELEŽÍ na hranici nebo těsně u hranice CZ/PL? „Bohumín, Chałupki, Cieszyn, Katowice“."
+      },
+      "answerHint": {
+        "cz": "15 min → 25 min → 30 min → 40 min. (Nebo v PL zadání: Katowice.)",
+        "pl": "Katowice (leżą głębiej na Śląsku, nie na samej granicy)."
+      }
+    }
+  }
+]

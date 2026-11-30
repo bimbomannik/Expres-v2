@@ -1,0 +1,88 @@
+[
+  {
+    "id": "ch_warszawa_01",
+    "module": "warszawa",
+    "mode": "shared",
+    "type": "clues",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "MÍSTO NA 3 NÁPOVĚDY (čti postupně): Poznej ikonickou varšavskou stavbu.",
+      "pl": "MIEJSCE W 3 PODPOWIEDZIACH (czytaj po kolei): Zgadnij kultową budowlę w Warszawie."
+    },
+    "clues": {
+      "cz": [
+        "1. Postavili ho v roce 1955 jako „dar“ z SSSR a dodnes rozděluje názory obyvatel.",
+        "2. Stojí přímo přes ulici naproti hlavnímu podzemnímu nádraží Warszawa Centralna.",
+        "3. Jmenuje se Palác kultury a… (doplň celý název!)."
+      ],
+      "pl": [
+        "1. Powstał w 1955 roku jako „dar“ z ZSRR i do dziś budzi skrajne emocje.",
+        "2. Stoi tuż naprzeciwko podziemnego dworca Warszawa Centralna.",
+        "3. Jego skrót to PKiN (podaj pełną nazwę!)."
+      ]
+    },
+    "answerHint": {
+      "cz": "Palác kultury a vědy (Pałac Kultury i Nauki).",
+      "pl": "Pałac Kultury i Nauki."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Uhodnutí hned na 1. nápovědu.",
+        "pl": "Odgadnięcie od razu po 1. podpowiedzi."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_warszawa_02",
+    "module": "warszawa",
+    "mode": "shared",
+    "type": "estimate",
+    "timerSec": 60,
+    "targetNumber": 237,
+    "tolerancePct": 25,
+    "prompt": {
+      "cz": "TIPNI ČÍSLO: Kolik metrů měří Palác kultury a vědy ve Varšavě včetně špičky antény? (Coop: ±25 %, Duel: bližší vyhrává.)",
+      "pl": "ZGADNIJ LICZBĘ: Ile metrów wysokości ma Pałac Kultury i Nauki w Warszawie wraz z iglicą? (Coop: ±25%, Duel: wygrywa bliższy.)"
+    },
+    "answerHint": {
+      "cz": "237 metrů (samotná budova má 187,7 m, s anténou 237 m).",
+      "pl": "237 metrów z iglicą."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Trefa do ±10 % (213–261 m).",
+        "pl": "Trafienie w granicach ±10% (213–261 m)."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_warszawa_03",
+    "module": "warszawa",
+    "mode": "shared",
+    "type": "true_false",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "PRAVDA NEBO MÝTUS? „Nástupiště hlavního nádraží Warszawa Centralna jsou kompletně pod zemí.“",
+      "pl": "PRAWDA CZY MIT? „Wszystkie perony dworca Warszawa Centralna znajdują się pod ziemią.“"
+    },
+    "answerHint": {
+      "cz": "PRAVDA! Všechna 4 ostrovní nástupiště (8 kolejí) jsou v podzemí pod halou.",
+      "pl": "PRAWDA! Wszystkie 4 perony (8 torów) znajdują się pod ziemią."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Odpověz do 30 sekund a řekni navíc, kolik linek metra má dnes Varšava (2: M1 a M2).",
+        "pl": "Odpowiedz w 30 s i dodaj, ile linii metra ma dziś Warszawa (2: M1 i M2)."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  }
+]

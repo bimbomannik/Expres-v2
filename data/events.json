@@ -1,0 +1,394 @@
+[
+  {
+    "id": "evt_station_beggar",
+    "category": "station",
+    "tags": ["crowd", "passenger"],
+    "difficulty": "MEDIUM",
+    "title": {
+      "cz": "Dotěrný žebrák u podchodu",
+      "pl": "Natrętny żebrak przy przejściu"
+    },
+    "story": {
+      "cz": "Koupil jsi si kávu, ale cestou na nástupiště tě zablokuje upovídaný žebrák a nechce tě pustit dál.",
+      "pl": "Kupiłeś kawę, ale w drodze na peron blokuje cię gadatliwy żebrak i nie chce puścić dalej."
+    },
+    "penaltyOnFail": {
+      "money": -1,
+      "slip": 1
+    },
+    "miniChallenge": {
+      "pool": "language",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "money": -1
+      }
+    }
+  },
+  {
+    "id": "evt_station_ticket_machine",
+    "category": "station",
+    "tags": ["ticket_office", "tech", "lang"],
+    "difficulty": "EASY",
+    "title": {
+      "cz": "Stávkující automat na nádraží",
+      "pl": "Strajkujący automat biletowy"
+    },
+    "story": {
+      "cz": "Potřebuješ potvrdit místenku, ale automat zamrzl v cizím jazyce a za tebou nervózně funí fronta.",
+      "pl": "Musisz potwierdzić miejscówkę, ale automat zawiesił się w obcym języku, a za tobą sapie kolejka."
+    },
+    "penaltyOnFail": {
+      "nerves": -1,
+      "slip": 1
+    },
+    "miniChallenge": {
+      "pool": "language",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  },
+  {
+    "id": "evt_station_warszawa_zachodnia",
+    "category": "station",
+    "tags": ["navigation", "transfer", "crowd"],
+    "difficulty": "HARD",
+    "title": {
+      "cz": "Chyták: Warszawa Zachodnia!",
+      "pl": "Pułapka: Warszawa Zachodnia!"
+    },
+    "story": {
+      "cz": "Vlak brzdí ve Varšavě. Polovina lidí vstává s kufry — neřekl jsi si v duchu, že cíl je až Centralna?",
+      "pl": "Pociąg hamuje w Warszawie. Połowa ludzi wstaje z walizkami — czy celem nie była czasem Centralna?"
+    },
+    "penaltyOnFail": {
+      "nerves": -2,
+      "slip": 1
+    },
+    "miniChallenge": {
+      "pool": "railway",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  },
+  {
+    "id": "evt_day_conductor",
+    "category": "train_day",
+    "tags": ["conductor", "ticket", "tech"],
+    "difficulty": "MEDIUM",
+    "title": {
+      "cz": "Kontrola jízdenek a 2 % baterie",
+      "pl": "Kontrola biletów i 2% baterii"
+    },
+    "story": {
+      "cz": "Do kupé vchází přísný průvodčí. Mobil s e-jízdenkou právě problikává na posledních procentech.",
+      "pl": "Do przedziału wchodzi surowy konduktor. Telefon z e-biletem właśnie mruga na ostatnich procentach."
+    },
+    "penaltyOnFail": {
+      "money": -2,
+      "loseTicket": true
+    },
+    "miniChallenge": {
+      "pool": "language",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "money": -1
+      }
+    }
+  },
+  {
+    "id": "evt_day_loud_group",
+    "category": "train_day",
+    "tags": ["noise", "crowd", "passenger", "audio"],
+    "difficulty": "MEDIUM",
+    "title": {
+      "cz": "Hlučný školní výlet v kupé",
+      "pl": "Głośna wycieczka szkolna w wagonie"
+    },
+    "story": {
+      "cz": "Vedle tebe se usadí výprava s reproduktorem a nekonečnou zásobou šustících sáčků chipsů.",
+      "pl": "Obok ciebie siada grupa z głośnikiem i nieskończonym zapasem szeleszczących paczek chipsów."
+    },
+    "penaltyOnFail": {
+      "nerves": -2
+    },
+    "miniChallenge": {
+      "pool": "travel_chaos",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  },
+  {
+    "id": "evt_day_wrong_seat",
+    "category": "train_day",
+    "tags": ["passenger", "navigation", "crowd"],
+    "difficulty": "EASY",
+    "title": {
+      "cz": "Obsazená místenka a otočený vlak",
+      "pl": "Zajęta miejscówka i odwrócony skład"
+    },
+    "story": {
+      "cz": "Vůz číslo 369 je na druhém konci soupravy a na tvém místě už spí pán s obřím batohem.",
+      "pl": "Wagon numer 369 jest na drugim końcu składu, a na twoim miejscu już śpi pan z wielkim plecakiem."
+    },
+    "penaltyOnFail": {
+      "nerves": -1,
+      "slip": 1
+    },
+    "miniChallenge": {
+      "pool": "language",
+      "timerSec": 30,
+      "mitigatedPenalty": {}
+    }
+  },
+  {
+    "id": "evt_night_snoring",
+    "category": "train_night",
+    "tags": ["night", "noise", "audio", "passenger"],
+    "difficulty": "HARD",
+    "title": {
+      "cz": "Noční symfonie v kupé",
+      "pl": "Nocna symfonia w przedziale"
+    },
+    "story": {
+      "cz": "Světla zhasla, ale pán naproti spustil takové chrápání, že se třesou i záclonky na okně.",
+      "pl": "Światła zgasły, ale pan naprzeciwko zaczął chrapać tak głośno, że drżą nawet zasłonki w oknie."
+    },
+    "penaltyOnFail": {
+      "nerves": -2
+    },
+    "miniChallenge": {
+      "pool": "night_survival",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  },
+  {
+    "id": "evt_night_overslept",
+    "category": "train_night",
+    "tags": ["night", "transfer", "tech"],
+    "difficulty": "MEDIUM",
+    "title": {
+      "cz": "Mikrospánek před zastávkou",
+      "pl": "Mikrosen tuż przed stacją"
+    },
+    "story": {
+      "cz": "Vlak brzdí do tmy, na nástupišti je ticho a ty netušíš, jestli jsi nepřejel svoji stanici.",
+      "pl": "Pociąg hamuje w ciemności, na peronie panuje cisza i nie masz pojęcia, czy nie przegapiłeś stacji."
+    },
+    "penaltyOnFail": {
+      "nerves": -1,
+      "slip": 1
+    },
+    "miniChallenge": {
+      "pool": "night_survival",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  },
+  {
+    "id": "evt_border_crew_swap",
+    "category": "border",
+    "tags": ["conductor", "lang", "ticket"],
+    "difficulty": "MEDIUM",
+    "title": {
+      "cz": "Hraniční střídání čety ČD / PKP",
+      "pl": "Graniczna zmiana drużyny ČD / PKP"
+    },
+    "story": {
+      "cz": "Na hranici mizí signál i český průvodčí. Nový polský vlakvedoucí chce vidět mezinárodní doklad.",
+      "pl": "Na granicy znika zasięg i czeski konduktor. Nowy polski kierownik pociągu prosi o dokument międzynarodowy."
+    },
+    "penaltyOnFail": {
+      "money": -1,
+      "slip": 1
+    },
+    "miniChallenge": {
+      "pool": "railway",
+      "timerSec": 30,
+      "mitigatedPenalty": {}
+    }
+  },
+  {
+    "id": "evt_border_wars_terminal",
+    "category": "border",
+    "tags": ["food", "lang", "ticket_office"],
+    "difficulty": "EASY",
+    "title": {
+      "cz": "WARS: Terminál nefunguje, jen hotovost!",
+      "pl": "WARS: Terminal nie działa, tylko gotówka!"
+    },
+    "story": {
+      "cz": "Objednal jsi si žurek v jídelním voze, ale číšník hlásí výpadek karty a chce drobné nebo přepočet.",
+      "pl": "Zamówiłeś żurek w wagonie restauracyjnym, ale kelner zgłasza awarię terminala i chce drobne."
+    },
+    "penaltyOnFail": {
+      "money": -1,
+      "nerves": -1
+    },
+    "miniChallenge": {
+      "pool": "travel_chaos",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "money": -1
+      }
+    }
+  },
+  {
+    "id": "evt_hub_bohumin_shunting",
+    "category": "hub_wait",
+    "tags": ["transfer", "navigation", "tech"],
+    "difficulty": "MEDIUM",
+    "title": {
+      "cz": "Bohumín: Přepřah a výměna přímých vozů",
+      "pl": "Bohumín: Zmiana lokomotywy i manewry wagonów"
+    },
+    "story": {
+      "cz": "Souprava se v Bohumíně rozpojuje! Polovina vagónů jede do Prahy a tvoje skupina se přesouvá k lokomotivě směr Varšava.",
+      "pl": "Skład w Bohumínie się rozłącza! Połowa wagonów jedzie do Pragi, a twoja część jest przestawiana w stronę Warszawy."
+    },
+    "penaltyOnFail": {
+      "nerves": -1,
+      "slip": 1
+    },
+    "miniChallenge": {
+      "pool": "railway",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  },
+  {
+    "id": "evt_hub_wroclaw_night",
+    "category": "hub_wait",
+    "tags": ["night", "nerves", "crowd", "audio"],
+    "difficulty": "HARD",
+    "title": {
+      "cz": "4 hodiny v noci na Wrocław Główny",
+      "pl": "4 godziny w nocy na Wrocław Główny"
+    },
+    "story": {
+      "cz": "02:30 ráno. Krásná nádražní hala je prázdná, bistra zavřená, kolem hlídkuje ostraha a musíš vydržet do ranního rychlíku.",
+      "pl": "02:30 nad ranem. Piękna hala dworca jest pusta, bary zamknięte, wokół krąży ochrona, a ty musisz dotrwać do porannego pociągu."
+    },
+    "penaltyOnFail": {
+      "nerves": -2,
+      "slip": 1
+    },
+    "miniChallenge": {
+      "pool": "night_survival",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  },
+  {
+    "id": "evt_sabotage_platform_change",
+    "category": "duel_sabotage",
+    "tags": ["transfer", "tech"],
+    "difficulty": "MEDIUM",
+    "title": {
+      "cz": "Sabotáž: Náhlá změna nástupiště",
+      "pl": "Sabotaż: Nagła zmiana peronu"
+    },
+    "story": {
+      "cz": "„Pozor, mimořádná změna! Váš vlak odjíždí z nejvzdálenějšího 5. nástupiště, kolej 12b!“",
+      "pl": "„Uwaga, nagła zmiana! Wasz pociąg odjeżdża z najdalszego 5. peronu, tor 12b!“"
+    },
+    "penaltyOnFail": {
+      "slip": 1,
+      "nerves": -1
+    },
+    "miniChallenge": {
+      "pool": "railway",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  },
+  {
+    "id": "evt_sabotage_party_compartment",
+    "category": "duel_sabotage",
+    "tags": ["audio", "noise", "passenger", "food"],
+    "difficulty": "HARD",
+    "title": {
+      "cz": "Sabotáž: Rozjařené kupé s harmonikou",
+      "pl": "Sabotaż: Rozśpiewany przedział z akordeonem"
+    },
+    "story": {
+      "cz": "Do soupeřova kupé přisedla hlučná parta s harmonikou, vařenými vejci a chutí si celou hodinu povídat.",
+      "pl": "Do przedziału rywala dosiadła się głośna ekipa z akordeonem, jajkami na twardo i ogromną ochotą na rozmowy."
+    },
+    "penaltyOnFail": {
+      "nerves": -2
+    },
+    "miniChallenge": {
+      "pool": "travel_chaos",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  },
+  {
+    "id": "evt_sabotage_station_announcement",
+    "category": "duel_sabotage",
+    "tags": ["lang", "noise"],
+    "difficulty": null,
+    "title": {
+      "cz": "Sabotáž: Staniční rozhlas (Jazyková bariéra)",
+      "pl": "Sabotaż: Zapowiedź dworcowa (Bariera językowa)"
+    },
+    "story": {
+      "cz": "Hlasitý staniční rozhlas přehluší kupé. Soupeř má na svůj příští hlavní úkol poloviční čas (30 s) a musí mluvit druhým jazykem.",
+      "pl": "Głośny megafon zagłusza przedział. Rywal ma na swoje następne zadanie główne połowę czasu (30 s) i mówi w drugim języku."
+    },
+    "specialEffect": {
+      "kind": "modify_next_main_challenge",
+      "timerSec": 30,
+      "forceOtherLanguage": true
+    },
+    "penaltyOnFail": {}
+  },
+  {
+    "id": "evt_sabotage_strict_conductor",
+    "category": "duel_sabotage",
+    "tags": ["conductor", "lang", "ticket"],
+    "difficulty": "MEDIUM",
+    "title": {
+      "cz": "Sabotáž: Mimořádně přísný revizor",
+      "pl": "Sabotaż: Wyjątkowo surowy konduktor"
+    },
+    "story": {
+      "cz": "Revizor kontroluje každou čárku na jízdence i rozměr batohu. Bez platné jízdenky dostáváš rovnou pokutu 3 Peníze + 1 Skluz!",
+      "pl": "Konduktor sprawdza każdy szczegół biletu i wymiar plecaka. Bez ważnego biletu od razu płacisz 3 Monety + 1 Poślizg!"
+    },
+    "noTicketPenalty": {
+      "money": -3,
+      "slip": 1
+    },
+    "penaltyOnFail": {
+      "money": -1,
+      "nerves": -1
+    },
+    "miniChallenge": {
+      "pool": "language",
+      "timerSec": 30,
+      "mitigatedPenalty": {
+        "nerves": -1
+      }
+    }
+  }
+]

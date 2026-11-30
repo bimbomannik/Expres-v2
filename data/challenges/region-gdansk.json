@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ch_gdansk_01",
+    "module": "gdansk",
+    "mode": "shared",
+    "type": "intruder",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "VETŘELEC: Jedno z těchto 4 pobřežních měst NEPATŘÍ do polského Trojměstí (Trójmiasto). Které to je? „Gdańsk, Sopot, Szczecin, Gdynia“.",
+      "pl": "INTRUZ: Jedno z tych 4 nadmorskich miast NIE NALEŻY do Trójmiasta. Które? „Gdańsk, Sopot, Szczecin, Gdynia“."
+    },
+    "answerHint": {
+      "cz": "Szczecin (leží úplně na západě u německých hranic).",
+      "pl": "Szczecin (leży na zachodzie przy granicy z Niemcami)."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Do 30 s a pojmenuj rychlou příměstskou železnici, která Trojměstí spojuje (SKM).",
+        "pl": "W 30 s i podaj skrót szybkiej kolei miejskiej łączącej Trójmiasto (SKM)."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  },
+  {
+    "id": "ch_gdansk_02",
+    "module": "gdansk",
+    "mode": "shared",
+    "type": "clues",
+    "timerSec": 60,
+    "prompt": {
+      "cz": "MÍSTO NA 3 NÁPOVĚDY (čti postupně): Poznej známou část Gdaňsku.",
+      "pl": "MIEJSCE W 3 PODPOWIEDZIACH (czytaj po kolei): Zgadnij słynne miejsce w Gdańsku."
+    },
+    "clues": {
+      "cz": [
+        "1. V létě se tu pořádají obří jarmarky a stojí zde slavná Neptunova fontána.",
+        "2. Hlavní třída se jmenuje Długi Targ a vedou k ní barevné měšťanské domy.",
+        "3. Je to historické centrum přístavního města na řece Motławě."
+      ],
+      "pl": [
+        "1. Latem odbywa się tu wielki jarmark, a w centrum stoi Fontanna Neptuna.",
+        "2. Główny trakt to Długi Targ z kolorowymi kamienicami.",
+        "3. Historyczne serce nadmorskiego miasta nad Motławą."
+      ]
+    },
+    "answerHint": {
+      "cz": "Główne Miasto / Długi Targ v Gdaňsku.",
+      "pl": "Główne Miasto / Długi Targ w Gdańsku."
+    },
+    "bonus": {
+      "condition": {
+        "cz": "Uhodnutí hned na 1. nápovědu.",
+        "pl": "Odgadnięcie od razu po 1. podpowiedzi."
+      },
+      "reward": {
+        "money": 1
+      }
+    }
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "lanskroun",
+    "name": "Lanškroun",
+    "country": "CZ",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "pardubicko",
+    "coords": { "x": 235, "y": 790 },
+    "neighbors": ["rudoltice_v_cechach"]
+  },
+  {
+    "id": "rudoltice_v_cechach",
+    "name": "Rudoltice v Čechách",
+    "country": "CZ",
+    "type": "hub",
+    "hasShop": false,
+    "regionTag": "pardubicko",
+    "coords": { "x": 255, "y": 765 },
+    "neighbors": ["lanskroun", "zabreh_na_morave"]
+  },
+  {
+    "id": "zabreh_na_morave",
+    "name": "Zábřeh na Moravě",
+    "country": "CZ",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "olomoucko",
+    "coords": { "x": 310, "y": 780 },
+    "neighbors": ["rudoltice_v_cechach", "olomouc_hl_n"]
+  },
+  {
+    "id": "olomouc_hl_n",
+    "name": "Olomouc hl. n.",
+    "country": "CZ",
+    "type": "hub",
+    "hasShop": true,
+    "regionTag": "olomoucko",
+    "coords": { "x": 360, "y": 815 },
+    "neighbors": ["zabreh_na_morave", "ostrava_svinov"]
+  },
+  {
+    "id": "ostrava_svinov",
+    "name": "Ostrava-Svinov",
+    "country": "CZ",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "ostrava",
+    "coords": { "x": 465, "y": 775 },
+    "neighbors": ["olomouc_hl_n", "ostrava_hl_n", "bohumin"]
+  },
+  {
+    "id": "ostrava_hl_n",
+    "name": "Ostrava hl. n.",
+    "country": "CZ",
+    "type": "hub",
+    "hasShop": false,
+    "regionTag": "ostrava",
+    "coords": { "x": 485, "y": 765 },
+    "neighbors": ["ostrava_svinov", "bohumin"]
+  },
+  {
+    "id": "bohumin",
+    "name": "Bohumín",
+    "country": "CZ",
+    "type": "border_hub",
+    "hasShop": true,
+    "regionTag": "ostrava",
+    "coords": { "x": 500, "y": 730 },
+    "neighbors": ["ostrava_svinov", "ostrava_hl_n", "chalupki", "zebrzydowice", "raciborz"]
+  },
+  {
+    "id": "chalupki",
+    "name": "Chałupki",
+    "country": "PL",
+    "type": "border_hub",
+    "hasShop": false,
+    "regionTag": "ostrava",
+    "coords": { "x": 525, "y": 705 },
+    "neighbors": ["bohumin", "katowice"]
+  },
+  {
+    "id": "zebrzydowice",
+    "name": "Zebrzydowice",
+    "country": "PL",
+    "type": "border_hub",
+    "hasShop": false,
+    "regionTag": "ostrava",
+    "coords": { "x": 555, "y": 725 },
+    "neighbors": ["bohumin", "katowice"]
+  },
+  {
+    "id": "katowice",
+    "name": "Katowice",
+    "country": "PL",
+    "type": "hub",
+    "hasShop": true,
+    "regionTag": "slask",
+    "coords": { "x": 585, "y": 630 },
+    "neighbors": ["chalupki", "zebrzydowice", "zawiercie"]
+  },
+  {
+    "id": "zawiercie",
+    "name": "Zawiercie",
+    "country": "PL",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "slask",
+    "coords": { "x": 635, "y": 580 },
+    "neighbors": ["katowice", "warszawa_zachodnia"]
+  },
+  {
+    "id": "warszawa_zachodnia",
+    "name": "Warszawa Zachodnia",
+    "country": "PL",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "warszawa",
+    "coords": { "x": 760, "y": 345 },
+    "neighbors": ["zawiercie", "warszawa_centralna"]
+  },
+  {
+    "id": "warszawa_centralna",
+    "name": "Warszawa Centralna",
+    "country": "PL",
+    "type": "hub",
+    "hasShop": false,
+    "regionTag": "warszawa",
+    "coords": { "x": 790, "y": 345 },
+    "neighbors": ["warszawa_zachodnia"]
+  },
+  {
+    "id": "gdansk_glowny",
+    "name": "Gdańsk Główny",
+    "country": "PL",
+    "type": "hub",
+    "hasShop": false,
+    "regionTag": "gdansk",
+    "coords": { "x": 520, "y": 70 },
+    "neighbors": ["tczew"]
+  },
+  {
+    "id": "tczew",
+    "name": "Tczew",
+    "country": "PL",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "gdansk",
+    "coords": { "x": 530, "y": 135 },
+    "neighbors": ["gdansk_glowny", "bydgoszcz_glowna"]
+  },
+  {
+    "id": "bydgoszcz_glowna",
+    "name": "Bydgoszcz Główna",
+    "country": "PL",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "kujawy",
+    "coords": { "x": 470, "y": 230 },
+    "neighbors": ["tczew", "poznan_glowny"]
+  },
+  {
+    "id": "poznan_glowny",
+    "name": "Poznań Główny",
+    "country": "PL",
+    "type": "hub",
+    "hasShop": true,
+    "regionTag": "wielkopolska",
+    "coords": { "x": 380, "y": 330 },
+    "neighbors": ["bydgoszcz_glowna", "leszno"]
+  },
+  {
+    "id": "leszno",
+    "name": "Leszno",
+    "country": "PL",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "wielkopolska",
+    "coords": { "x": 365, "y": 410 },
+    "neighbors": ["poznan_glowny", "wroclaw_glowny"]
+  },
+  {
+    "id": "wroclaw_glowny",
+    "name": "Wrocław Główny",
+    "country": "PL",
+    "type": "hub",
+    "hasShop": true,
+    "regionTag": "wroclaw",
+    "coords": { "x": 380, "y": 495 },
+    "neighbors": ["leszno", "opole_glowne"]
+  },
+  {
+    "id": "opole_glowne",
+    "name": "Opole Główne",
+    "country": "PL",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "opolskie",
+    "coords": { "x": 455, "y": 565 },
+    "neighbors": ["wroclaw_glowny", "kedzierzyn_kozle"]
+  },
+  {
+    "id": "kedzierzyn_kozle",
+    "name": "Kędzierzyn-Koźle",
+    "country": "PL",
+    "type": "hub",
+    "hasShop": false,
+    "regionTag": "opolskie",
+    "coords": { "x": 485, "y": 620 },
+    "neighbors": ["opole_glowne", "raciborz"]
+  },
+  {
+    "id": "raciborz",
+    "name": "Racibórz",
+    "country": "PL",
+    "type": "standard",
+    "hasShop": false,
+    "regionTag": "slask",
+    "coords": { "x": 490, "y": 670 },
+    "neighbors": ["kedzierzyn_kozle", "bohumin"]
+  }
+]

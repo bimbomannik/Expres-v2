@@ -1,0 +1,200 @@
+[
+  {
+    "id": "mc_railway_01",
+    "pool": "railway",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Vyjmenuj 5 polských slov spojených se železnicí nebo nádražím (např. pociąg, dworzec, peron...).",
+      "pl": "Wymień 5 czeskich słów związanych z koleją lub dworcem (np. vlak, nádraží, nástupiště...)."
+    }
+  },
+  {
+    "id": "mc_railway_02",
+    "pool": "railway",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Vyjmenuj 5 českých nebo polských měst, do kterých se dá dojet přímo vlakem z Ostravy / Bohumína.",
+      "pl": "Wymień 5 czeskich lub polskich miast, do których można dojechać bezpośrednio z węzła Ostrava / Bohumín."
+    }
+  },
+  {
+    "id": "mc_railway_03",
+    "pool": "railway",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Vyjmenuj správně 3 hlavní dálková nádraží ve Varšavě (podle světových stran / centra).",
+      "pl": "Wymień poprawnie 3 główne dworce dalekobieżne w Warszawie (według stron świata / centrum)."
+    }
+  },
+  {
+    "id": "mc_railway_04",
+    "pool": "railway",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Řekni 4 rozdíly nebo společné věci mezi českými a polskými vlaky (ČD vs. PKP).",
+      "pl": "Powiedz 4 różnice lub wspólne cechy między czeskimi i polskimi pociągami (ČD vs. PKP)."
+    }
+  },
+  {
+    "id": "mc_railway_05",
+    "pool": "railway",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Vyjmenuj 5 věcí, které nesmíš zapomenout zkontrolovat, když vybíháš na jiné nástupiště.",
+      "pl": "Wymień 5 rzeczy, których nie możesz zapomnieć sprawdzić, wybiegając na inny peron."
+    }
+  },
+  {
+    "id": "mc_language_01",
+    "pool": "language",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Řekni nahlas 3 věty v polštině, kterými bys v pokladně požádal o místenku k oknu.",
+      "pl": "Powiedz na głos 3 zdania po czesku, którymi w kasie poprosisz o miejscówkę przy oknie."
+    }
+  },
+  {
+    "id": "mc_language_02",
+    "pool": "language",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Přelož do polštiny: „Jízdenka, občanský průkaz, sleva pro studenta, další stanice.“",
+      "pl": "Przetłumacz na czeski: „Bilet, dowód osobisty, zniżka studencka, następna stacja.“"
+    }
+  },
+  {
+    "id": "mc_language_03",
+    "pool": "language",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Zdvořile v polštině vysvětli spolucestujícímu, že sedí na tvém místě u okna.",
+      "pl": "Grzecznie po czesku wyjaśnij współpasażerowi, że siedzi na twoim miejscu przy oknie."
+    }
+  },
+  {
+    "id": "mc_language_04",
+    "pool": "language",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Řekni 4 zdvořilé fráze v polštině, kterými uklidníš přísného průvodčího.",
+      "pl": "Powiedz 4 uprzejme zwroty po czesku, którymi uspokoisz surowego konduktora."
+    }
+  },
+  {
+    "id": "mc_language_05",
+    "pool": "language",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Rychle přelož 3 záludná polská slova do češtiny: „sklep“, „czerstwy“, „zachód“.",
+      "pl": "Szybko przetłumacz 3 podchwytliwe czeskie słowa na polski: „sklep“, „čerstvý“, „záchod“."
+    }
+  },
+  {
+    "id": "mc_language_06",
+    "pool": "language",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Jazykolam! Přečti srozumitelně polský jazykolam: „W Szczebrzeszynie chrząszcz brzmi w trzcinie“ (nebo „Stół z powyłamywanymi nogami“).",
+      "pl": "Łamaniec językowy! Przeczytaj wyraźnie czeski łamaniec: „Strč prst skrz krk“ a „Tři sta třicet tři stříbrných stříkaček“."
+    }
+  },
+  {
+    "id": "mc_language_07",
+    "pool": "language",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Záludná výslovnost! Přečti nahlas a čistě tato 4 polská města: Bydgoszcz, Szczecin, Kędzierzyn-Koźle, Przemyśl.",
+      "pl": "Trudna wymowa! Przeczytaj na głos i wyraźnie te 4 czeskie słowa i miasta: Řeřicha, Příbram, Rožnov pod Radhoštěm, Čtyřkoly."
+    }
+  },
+  {
+    "id": "mc_travel_chaos_01",
+    "pool": "travel_chaos",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Řekni 6 různých věcí, které lidi nejčastěji jedí nebo pijí ve vlaku (CZ nebo PL).",
+      "pl": "Wymień 6 różnych rzeczy, które ludzie najczęściej jedzą lub piją w pociągu (PL lub CZ)."
+    }
+  },
+  {
+    "id": "mc_travel_chaos_02",
+    "pool": "travel_chaos",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Vyjmenuj 5 typických polských jídel nebo polévek, které můžeš potkat v jídelním voze či bistru.",
+      "pl": "Wymień 5 typowych czeskich dań lub zup, które możesz spotkać w wagonie restauracyjnym lub barze."
+    }
+  },
+  {
+    "id": "mc_travel_chaos_03",
+    "pool": "travel_chaos",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Zazpívej nebo odříkej úryvek 2 známých českých nebo polských písniček (alespoň 1 řádek z každé).",
+      "pl": "Zaśpiewaj lub wyrecytuj fragment 2 znanych polskich lub czeskich piosenek (minimum po 1 linijce)."
+    }
+  },
+  {
+    "id": "mc_travel_chaos_04",
+    "pool": "travel_chaos",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Řekni 5 věcí, které ti ve vlaku dokážou nejvíc zkazit náladu (od zpoždění po hlučného souseda).",
+      "pl": "Wymień 5 rzeczy, które najbardziej psują humor w pociągu (od opóźnienia po głośnego sąsiada)."
+    }
+  },
+  {
+    "id": "mc_travel_chaos_05",
+    "pool": "travel_chaos",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Vyjmenuj 6 věcí, které se dají koupit na nádraží v trafice nebo automatu.",
+      "pl": "Wymień 6 rzeczy, które można kupić na dworcu w kiosku lub automacie."
+    }
+  },
+  {
+    "id": "mc_night_survival_01",
+    "pool": "night_survival",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Vyjmenuj 5 zvuků nebo předmětů z nočního vlaku na písmeno P nebo S.",
+      "pl": "Wymień 5 dźwięków lub przedmiotów z nocnego pociągu na literę P lub S."
+    }
+  },
+  {
+    "id": "mc_night_survival_02",
+    "pool": "night_survival",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Seřaď za 30 s nahlas 4 města na noční trase od severu k jihu: Gdańsk, Poznań, Wrocław, Ostrava.",
+      "pl": "Ułóż w 30 s na głos 4 miasta na nocnej trasie z północy na południe: Gdańsk, Poznań, Wrocław, Ostrava."
+    }
+  },
+  {
+    "id": "mc_night_survival_03",
+    "pool": "night_survival",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Řekni 6 způsobů nebo věcí, které ti pomůžou nezbláznit se při 4hodinovém čekání na nočním nádraží.",
+      "pl": "Wymień 6 sposobów lub rzeczy, które pomogą ci przetrwać 4 godziny w nocy na dworcu."
+    }
+  },
+  {
+    "id": "mc_night_survival_04",
+    "pool": "night_survival",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Vyjmenuj 5 věcí, které ti v nočním kupé pomůžou usnout (CZ nebo PL).",
+      "pl": "Wymień 5 rzeczy, które pomagają zasnąć w nocnym przedziale (PL lub CZ)."
+    }
+  },
+  {
+    "id": "mc_night_survival_05",
+    "pool": "night_survival",
+    "timerSec": 30,
+    "prompt": {
+      "cz": "Řekni 4 důvody, proč se člověk v noci na cizím nádraží rád projde po hale místo sezení na lavičce.",
+      "pl": "Podaj 4 powody, dla których w nocy na obcym dworcu lepiej pospacerować po hali niż siedzieć na ławce."
+    }
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "version": "0.2-mvp",
+  "constants": {
+    "startingMoney": 4,
+    "maxMoney": 15,
+    "startingNerves": 8,
+    "maxNerves": 10,
+    "startingSlip": 0,
+    "maxSlipBeforePenalty": 2,
+    "inventoryCapacity": 4,
+    "timerShortSec": 30,
+    "timerMainSec": 60,
+    "duelSabotageCost": 2,
+    "duelSabotageDrawCount": 2
+  },
+  "allowedTags": [
+    "ticket",
+    "ticket_office",
+    "conductor",
+    "lang",
+    "transfer",
+    "navigation",
+    "tech",
+    "noise",
+    "crowd",
+    "night",
+    "audio",
+    "passenger",
+    "food",
+    "nerves"
+  ],
+  "difficultyLevels": [
+    "EASY",
+    "MEDIUM",
+    "HARD",
+    "EXTREME"
+  ],
+  "miniChallengePools": [
+    "railway",
+    "language",
+    "travel_chaos",
+    "night_survival"
+  ],
+  "activeDiceModel": "model_a_d20",
+  "diceModels": {
+    "model_a_d20": {
+      "label": "Model A: D20 + předměty",
+      "die": "1d20",
+      "critFail": 1,
+      "critSuccess": 20,
+      "thresholds": {
+        "EASY": 8,
+        "MEDIUM": 12,
+        "HARD": 16,
+        "EXTREME": 18
+      },
+      "itemBonusScale": 1
+    },
+    "model_c_2d6": {
+      "label": "Model C: 2×D6 + předměty",
+      "die": "2d6",
+      "critFail": 2,
+      "critSuccess": 12,
+      "thresholds": {
+        "EASY": 6,
+        "MEDIUM": 8,
+        "HARD": 9,
+        "EXTREME": 10
+      },
+      "permanentItemBonusCap": 1
+    }
+  }
+}
