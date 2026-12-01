@@ -56,7 +56,8 @@
     "effects": [
       {
         "kind": "roll_bonus",
-        "value": 3,
+        "value": 4,
+        "value2d6": 2,
         "tags": ["ticket_office", "conductor", "lang"],
         "once": true
       }
@@ -66,8 +67,8 @@
       "pl": "Rozmówki kieszonkowe CZ/PL"
     },
     "description": {
-      "cz": "Jednorázově přidá +3 k hodu u pokladny, průvodčího nebo jazykového eventu.",
-      "pl": "Jednorazowo daje +3 do rzutu przy kasie, konduktorze lub wydarzeniu językowym."
+      "cz": "Jednorázově přidá +4 k hodu (+2 u 2×D6) u pokladny, průvodčího nebo jazykového eventu.",
+      "pl": "Jednorazowo daje +4 do rzutu (+2 przy 2×K6) przy kasie, konduktorze lub wydarzeniu językowym."
     }
   },
   {
@@ -79,13 +80,17 @@
     "effects": [
       {
         "kind": "roll_bonus",
-        "value": 2,
-        "value2d6": 1,
+        "value": 3,
+        "value2d6": 2,
         "tags": ["transfer", "navigation", "tech"],
         "once": false
       },
       {
         "kind": "protect_eticket"
+      },
+      {
+        "kind": "waive_slip_once",
+        "value": 1
       }
     ],
     "name": {
@@ -93,8 +98,8 @@
       "pl": "Powerbank"
     },
     "description": {
-      "cz": "Trvalý bonus +2 při přestupových a orientačních hodech (+1 u 2×D6). Chrání e-jízdenku před vybitím mobilu.",
-      "pl": "Stały bonus +2 w rzutach przesiadkowych i orientacyjnych (+1 przy 2×K6). Chroni e-bilet przed rozładowaniem telefonu."
+      "cz": "Trvalý bonus +3 při přestupových a orientačních hodech (+2 u 2×D6), chrání e-jízdenku a 1× za hru smaže 1 Skluz na přestupu zdarma.",
+      "pl": "Stały bonus +3 w rzutach przesiadkowych i orientacyjnych (+2 przy 2×K6), chroni e-bilet i 1× na grę zeruje 1 Poślizg przy przesiadce za darmo."
     }
   },
   {
@@ -106,10 +111,14 @@
     "effects": [
       {
         "kind": "roll_bonus",
-        "value": 2,
-        "value2d6": 1,
+        "value": 3,
+        "value2d6": 2,
         "tags": ["noise", "crowd", "night", "audio"],
         "once": false
+      },
+      {
+        "kind": "reduce_nerve_loss",
+        "value": 1
       }
     ],
     "name": {
@@ -117,8 +126,8 @@
       "pl": "Słuchawki z ANC"
     },
     "description": {
-      "cz": "Trvalý bonus +2 proti hlukovým, davovým a nočním eventům (+1 u 2×D6).",
-      "pl": "Stały bonus +2 przeciwko hałasowi, tłumowi i nocnym wydarzeniom (+1 przy 2×K6)."
+      "cz": "Trvalý bonus +3 proti hlukovým, davovým a nočním eventům (+2 u 2×D6) a snižuje každou ztrátu Nervů z eventů o 1.",
+      "pl": "Stały bonus +3 przeciwko hałasowi, tłumowi i nocnym wydarzeniom (+2 przy 2×K6) oraz zmniejsza każdą utratę Nerwów z wydarzeń o 1."
     }
   },
   {

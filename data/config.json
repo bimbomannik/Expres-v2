@@ -3,10 +3,11 @@
   "constants": {
     "startingMoney": 4,
     "maxMoney": 15,
-    "startingNerves": 8,
+    "startingNerves": 6,
     "maxNerves": 10,
     "startingSlip": 0,
-    "maxSlipBeforePenalty": 2,
+    "maxSlipBeforePenalty": 1,
+    "coopMaxRounds": 18,
     "inventoryCapacity": 4,
     "timerShortSec": 30,
     "timerMainSec": 60,
@@ -67,7 +68,7 @@
         "HARD": 9,
         "EXTREME": 10
       },
-      "permanentItemBonusCap": 1
+      "permanentItemBonusCap": 2
     }
   }
 }

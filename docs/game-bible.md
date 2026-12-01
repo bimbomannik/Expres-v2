@@ -19,9 +19,10 @@ Všichni hráči bez ohledu na vylosovaný spoj začínají se **stejnými zdroj
 
 ```yaml
 STARTOVNI_PENIZE: 4          # rozsah 0–15 (každý hráč začíná s platnou jízdenkou v kapse)
-STARTOVNI_NERVY: 8           # maximum 10, minimum 0
-STARTOVNI_SKLUZ: 0           # žetony Skluzu (rozsah 0–3+)
-MAX_SKLUZ_PRESTUP_CIL: 2     # od 3 žetonů Skluzu na přestupu/v cíli hrozí ztráta kola
+STARTOVNI_NERVY: 6           # maximum 10, minimum 0
+STARTOVNI_SKLUZ: 0           # žetony Skluzu (rozsah 0–2+)
+MAX_SKLUZ_PRESTUP_CIL: 1     # od 2 žetonů Skluzu na přestupu/v cíli ujíždí vlak (ztráta kola)
+COOP_MAX_KOL: 18             # jízdní řád v Coopu: max. počet kol na dokončení trasy
 KAPACITA_INVENTARE: 4        # max. počet karet předmětů u hráče (mimo jízdenku)
 
 TIMER_KRATKY: 30             # 1 otočení přesýpacích hodin (mini-challenge z eventu / krátké karty / 0 Nervů v Duelu)
@@ -40,17 +41,17 @@ CENA_DUEL_SABOTAZE: 2        # v Penězích (nebo zdarma při kritickém úspěc
 - **Stav `0`:** Hráč nemůže dobrovolně nakupovat. Povinnou platbu z eventu musí uhradit ztrátou `-2 Nervy`.
 
 ### Nervy (Energie)
-- Psychická odolnost a únava cestovatele (`0–10`).
+- Psychická odolnost a únava cestovatele (`0–10`; v **Coopu** sdílený ukazatel **Nervy týmu** `6/10`).
 - **Ztráta:** Pokažené eventy, noční čekání, platba Skluzu na přestupu, placení bez peněz.
 - **Obnova:** Káva/jídlo, kritický úspěch kostkou.
 - **Stav `0` (Zkrat):**
   - Hráč má postih `-2` ke všem hodům kostkou (předměty z inventáře ale **smí** používat dál).
   - V **Duelu** má hráč s `0 Nervy` zkrácený čas na hlavní úkol z `60 s` na `30 s` (`TIMER_KRATKY`), dokud si neobnoví aspoň `1 Nerv`.
-  - Pokud v **Coopu** klesnou na `0` Nervy všem hráčům současně, tým okamžitě prohrává.
+  - Pokud v **Coopu** klesnou **Nervy týmu** na `0`, tým okamžitě prohrává.
 
 ### Skluz (žetony Zpoždění)
-- Sleduje aktuální skluz vlaku oproti jízdnímu řádu pomocí jednoduchých žetonů (`0`, `1`, `2`, `3+`).
-- **Růst:** Neúspěšný hlavní úkol na trati (`+1 Skluz`), pokažené eventy (`+1 Skluz`), vysazení při jízdě načerno (`+1 Skluz`).
+- Sleduje aktuální skluz vlaku oproti jízdnímu řádu pomocí jednoduchých žetonů (`0`, `1`, `2+`).
+- **Růst:** Pokažené eventy (`+1 Skluz`), vysazení při jízdě bez jízdenky (`+1 Skluz`).
 - **Reset na přestupu:** Jakmile hráč v přestupní stanici vyřeší svůj Skluz (viz sekce 6), **Skluz se nuluje na `0`**, protože navazující vlak vyjíždí podle vlastního jízdního řádu.
 
 ### Inventář (Předměty)
@@ -59,9 +60,9 @@ CENA_DUEL_SABOTAZE: 2        # v Penězích (nebo zdarma při kritickém úspěc
 - **Základní sada předmětů pro MVP (srovnaná cena vs. síla):**
   - *Termoska s kávou (`1 Peníz`):* Jednorázově `+2 Nervy`.
   - *Řízek v alobalu / Kabanos (`1 Peníz`):* Jednorázově `+1 Nerv` nebo automatické odvrácení 1 eventu se spolucestujícím.
-  - *Kapesní slovníček CZ/PL (`1 Peníz`):* Jednorázově `+3` k hodu u pokladny, průvodčího nebo jazykového eventu.
-  - *Powerbanka (`2 Peníze`):* Trvalý bonus `+2` při přestupových a orientačních hodech; chrání e-jízdenku před vybitím mobilu.
-  - *Sluchátka s ANC (`2 Peníze`):* Trvalý bonus `+2` proti hlukovým, davovým a nočním eventům.
+  - *Kapesní slovníček CZ/PL (`1 Peníz`):* Jednorázově přidá `+4` k hodu (`+2` u 2×D6) u pokladny, průvodčího nebo jazykového eventu.
+  - *Powerbanka (`2 Peníze`):* Trvalý bonus `+3` při přestupových a orientačních hodech (`+2` u 2×D6), chrání e-jízdenku před vybitím mobilu a **1× za hru smaže `1 Skluz` na přestupu zdarma**.
+  - *Sluchátka s ANC (`2 Peníze`):* Trvalý bonus `+3` proti hlukovým, davovým a nočním eventům (`+2` u 2×D6) a **snižuje každou ztrátu Nervů z eventů o `1`** (min. `0`).
   - *Náhradní jízdenka (`2 Peníze`):* Lze dokoupit ve Velkém uzlu, pokud hráč o startovní jízdenku přišel v průběhu eventu (jinak při kontrole pokuta `3 Peníze + 1 Skluz`).
 
 ---
@@ -165,8 +166,8 @@ flowchart TD
 
 ### Kontrola Skluzu (při příjezdu do přestupní stanice nebo do cíle)
 - **`0` žetonů Skluzu:** Bez problému přestupuješ (nebo vítězíš v cíli).
-- **`1–2` žetony Skluzu:** Za každý žeton Skluzu zaplať `1 Peníz` nebo `1 Nerv` (můžeš kombinovat) — tím přípoj stihneš a **vynuluješ Skluz na `0`**. Pokud nezaplatíš, bereš to jako `3+ Skluz`.
-- **`3+` žetony Skluzu (Ujetý vlak / Zpožděný příjezd):** Skluz se vynuluje na `0`, ale ztrácíš **příští 1 kolo** čekáním na další spoj (v cíli se výhra započítá až po odčekání tohoto trestného kola). V ztraceném kole se neřeší event ani hlavní úkol.
+- **`1` žeton Skluzu:** Zaplať `1 Peníz` nebo `1 Nerv` (případně 1× za hru smaž zdarma *Powerbankou*) — tím přípoj stihneš a **vynuluješ Skluz na `0`**. Pokud nezaplatíš, bereš to jako `2+ Skluz`.
+- **`2+` žetony Skluzu (Ujetý vlak / Zpožděný příjezd):** Skluz se vynuluje na `0`, ale ztrácíš **příští 1 kolo** čekáním na další spoj (v cíli se výhra započítá až po odčekání tohoto trestného kola). V ztraceném kole se neřeší event ani hlavní úkol.
 
 ---
 
@@ -182,7 +183,7 @@ Karty uvádějí pouze štítek obtížnosti (`EASY`, `MEDIUM`, `HARD`, `EXTREME
 | `EXTREME` | **18+** (15 %) | **10+** (17 %) |
 
 - **Kritické selhání (`1` na D20 / `2` na 2×D6):** Vždy neúspěch (i s bonusy) + nepříjemný detail dle karty.
-- **Kritický úspěch (`20` na D20 / `12` na 2×D6):** Vždy okamžitý úspěch + **vyber 1 odměnu**: `+1 Nerv`, náhodný předmět, nebo v Duelu *Sabotáž zdarma*. *(Pozn.: Při přepnutí na 2×D6 se bonusy trvalých předmětů zmenšují na `+1`.)*
+- **Kritický úspěch (`20` na D20 / `12` na 2×D6):** Vždy okamžitý úspěch + **vyber 1 odměnu**: `+1 Nerv`, náhodný předmět, nebo v Duelu *Sabotáž zdarma*. *(Pozn.: Při přepnutí na 2×D6 se bonusy trvalých předmětů omezují na max. `+2`.)*
 
 ---
 
@@ -225,10 +226,10 @@ Každá karta má režim **`mode`**:
 | Prvek | **Coop (2+ hráči spolu)** | **Duel (1v1 nebo Týmy proti sobě)** |
 | :--- | :--- | :--- |
 | **IDOS karta** | 1 společná karta spoje. | Stejná karta spoje, nebo spárovaná dvojice (`1A` vs. `1B`). |
-| **Pozice a zdroje** | Společná figurka, společné `Peníze` a `Skluz`. `Nervy` má každý své (předměty si lze volně předávat). | Každá strana má vlastní figurku a oddělené všechny zdroje i inventář. |
+| **Pozice a zdroje** | Společná figurka, společné `Peníze`, `Skluz`, **Nervy týmu (`6/10`)** i společný inventář kupé. | Každá strana má vlastní figurku a oddělené všechny zdroje i inventář. |
 | **Řešení výzev** | Hráči se po kolech střídají; u Activity jeden předvádí a druhý hádá. | V týmech hádají spoluhráči; v 1v1 se u `activity`, `sync` a `tandem_taboo` hraje `solo1v1` varianta z karty. |
 | **Interakce** | Vzájemná výpomoc předměty před hodem kostkou. | Na konci kola lze zahrát *Duelovou sabotáž* na soupeře (`2 Peníze` nebo za kritický úspěch). |
-| **Výhra / Prohra** | Výhra: dojet do cíle a vyřešit cílovou kontrolu Skluzu bez kolapsu Nervů celé skupiny (`0`). | Výhra: první strana, která úspěšně dokončí cílovou kontrolu Skluzu (při shodě rozhoduje vyšší součet `Peníze + Nervy`). |
+| **Výhra / Prohra** | Výhra: dojet do cíle a vyřešit cílovou kontrolu Skluzu do `COOP_MAX_KOL` (`18` kol) a bez pádu Nervů týmu na `0`. | Výhra: první strana, která úspěšně dokončí cílovou kontrolu Skluzu (při shodě rozhoduje vyšší součet `Peníze + Nervy + hodnota vlastněných předmětů`). |
 
 ---
 
@@ -255,7 +256,7 @@ Každá karta má režim **`mode`**:
 - **Obsah prototypu:** Mapa pokrývající `Spoj 1A` a `Spoj 1B`, `2` IDOS karty, `6` druhů předmětů, `26` hlavních úkolů (`16 Core` + `10` regionálních), `16` eventů (vč. Bohumína, noční Wrocławi a `4` duelových sabotáží) a `22` krizových mini-výzev.
 - **Co ověřit po 1. hře:**
   1. Je `11 kroků` ideální délka na 30–45 minut?
-  2. Stačí startovní `4 Peníze` a `8 Nervů` spolu s Earning systémem (`+1 Peníz` za výjimečný výkon), nebo hráči krachují moc brzy / mají peněz přebytek?
+  2. Stačí startovní `4 Peníze` a `6 Nervů` spolu s Earning systémem (`+1 Peníz` za výjimečný výkon) a limitem `18 kol` v Coopu?
   3. Odsýpají žetony `Skluzu` a jedny `30s` přesýpací hodiny u stolu bez zdržování?
 
 ---
