@@ -69,6 +69,8 @@ namespace ExpresSim {
         public bool NextMainDebuff;
         public bool FreeSabotage;
         public bool PowerbankSlipWaiverUsed;
+        public bool BeerCrateCancelUsed;
+        public bool BoughtLegendary;
         public string ChosenRiskyBranch;
         public EventCard PendingSabotage;
         public List<string> Items = new List<string>();
@@ -118,18 +120,28 @@ namespace ExpresSim {
             }
         }
 
-        private int RollDice(bool use2d6, out bool critFail, out bool critSuccess) {
+        private int RollSingle(bool use2d6) {
+            if (use2d6) return rng.Next(1, 7) + rng.Next(1, 7);
+            return rng.Next(1, 21);
+        }
+
+        private int RollDice(bool use2d6, bool hasAdvantage, bool hasDisadvantage, out bool critFail, out bool critSuccess) {
+            int r;
+            if (hasAdvantage && !hasDisadvantage) {
+                r = Math.Max(RollSingle(use2d6), RollSingle(use2d6));
+            } else if (hasDisadvantage && !hasAdvantage) {
+                r = Math.Min(RollSingle(use2d6), RollSingle(use2d6));
+            } else {
+                r = RollSingle(use2d6);
+            }
             if (use2d6) {
-                int r = rng.Next(1, 7) + rng.Next(1, 7);
                 critFail = (r == 2);
                 critSuccess = (r == 12);
-                return r;
             } else {
-                int r = rng.Next(1, 21);
                 critFail = (r == 1);
                 critSuccess = (r == 20);
-                return r;
             }
+            return r;
         }
 
         private int Threshold(string diff, bool use2d6) {
@@ -204,12 +216,20 @@ namespace ExpresSim {
                 p.Items.Remove("schnitzel_kabanos");
                 p.Nerves = Math.Min(MaxNerves, p.Nerves + 1);
             }
+            if (p.Nerves <= 2 && p.Items.Contains("soplica")) {
+                p.Items.Remove("soplica");
+                p.Nerves = Math.Min(MaxNerves, p.Nerves + 3);
+            }
         }
 
         private void ResolveEvent(PlayerState p, EventCard ev, double miniProb, bool use2d6, bool isDuel, ref int sharedMoney, ref int sharedSlip, bool isCoop, bool isRiskySwitch) {
             if (ev == null) return;
 
             if (ev.HasSpecialDebuff) {
+                if (p.Items.Contains("beer_crate") && !p.BeerCrateCancelUsed) {
+                    p.BeerCrateCancelUsed = true;
+                    return;
+                }
                 p.NextMainDebuff = true;
                 return;
             }
@@ -219,16 +239,19 @@ namespace ExpresSim {
                 return;
             }
 
-            if (ev.Tags.Contains("passenger") && p.Items.Contains("schnitzel_kabanos")) {
+            if (p.Items.Contains("beer_crate") && !p.BeerCrateCancelUsed && (ev.Category == "duel_sabotage" || ev.Difficulty == "HARD" || ev.Difficulty == "EXTREME")) {
+                p.BeerCrateCancelUsed = true;
+                return;
+            }
+
+            if ((ev.Tags.Contains("passenger") || ev.Tags.Contains("crowd")) && p.Items.Contains("schnitzel_kabanos")) {
                 p.Items.Remove("schnitzel_kabanos");
                 return;
             }
 
-            bool critFail, critSucc;
-            int roll = RollDice(use2d6, out critFail, out critSucc);
+            bool hasAdv = (p.Items.Contains("soplica") || p.Items.Contains("beer_crate"));
+            bool hasDis = (p.Nerves == 0);
             int bonus = 0;
-
-            if (p.Nerves == 0) bonus -= 2;
 
             if (p.Items.Contains("powerbank") && (ev.Tags.Contains("transfer") || ev.Tags.Contains("navigation") || ev.Tags.Contains("tech"))) {
                 bonus += use2d6 ? 2 : 3;
@@ -236,31 +259,31 @@ namespace ExpresSim {
             if (p.Items.Contains("anc_headphones") && (ev.Tags.Contains("noise") || ev.Tags.Contains("crowd") || ev.Tags.Contains("night") || ev.Tags.Contains("audio"))) {
                 bonus += use2d6 ? 2 : 3;
             }
-            if (!critFail && !critSucc && p.Items.Contains("pocket_dictionary") && (ev.Tags.Contains("ticket_office") || ev.Tags.Contains("conductor") || ev.Tags.Contains("lang"))) {
-                int target = Threshold(ev.Difficulty, use2d6);
-                int dictBonus = use2d6 ? 2 : 4;
-                if (roll + bonus < target && roll + bonus + dictBonus >= target) {
-                    p.Items.Remove("pocket_dictionary");
-                    bonus += dictBonus;
-                }
+
+            bool critFail, critSucc;
+            int roll = RollDice(use2d6, hasAdv, hasDis, out critFail, out critSucc);
+            int target = Threshold(ev.Difficulty, use2d6);
+            bool passed = critSucc || (!critFail && roll + bonus >= target);
+
+            // Pocket dictionary: 1x reroll on matching tags
+            if (!passed && p.Items.Contains("pocket_dictionary") && (ev.Tags.Contains("ticket_office") || ev.Tags.Contains("conductor") || ev.Tags.Contains("lang"))) {
+                p.Items.Remove("pocket_dictionary");
+                roll = RollDice(use2d6, hasAdv, hasDis, out critFail, out critSucc);
+                passed = critSucc || (!critFail && roll + bonus >= target);
             }
 
-            bool passed = false;
             if (critSucc) {
-                passed = true;
-                if (isDuel && !p.FreeSabotage && p.Nerves >= 5) {
+                if (isDuel && !p.FreeSabotage && p.Nerves >= 4) {
                     p.FreeSabotage = true;
-                } else if (p.Nerves < MaxNerves - 1) {
-                    p.Nerves = Math.Min(MaxNerves, p.Nerves + 1);
+                } else if (isCoop && sharedMoney <= 2) {
+                    sharedMoney = Math.Min(MaxMoney, sharedMoney + 2);
+                } else if (p.Nerves <= 6) {
+                    p.Nerves = Math.Min(MaxNerves, p.Nerves + 3);
                 } else if (p.Items.Count < InventoryCap) {
                     p.Items.Add(ItemDeckPool[rng.Next(ItemDeckPool.Count)]);
                 } else {
-                    p.Nerves = Math.Min(MaxNerves, p.Nerves + 1);
+                    p.Nerves = Math.Min(MaxNerves, p.Nerves + 3);
                 }
-            } else if (critFail) {
-                passed = false;
-            } else {
-                passed = (roll + bonus >= Threshold(ev.Difficulty, use2d6));
             }
 
             if (passed) {
@@ -271,8 +294,20 @@ namespace ExpresSim {
                 return;
             }
 
-            // Failed roll -> 30s mini-challenge rescue
-            if (rng.NextDouble() < miniProb) {
+            // Critical Miss (1 on D20 / 2 on 2d6): immediate FailPenalty WITHOUT 30s rescue
+            if (critFail) {
+                ApplyPenalty(p, ev.FailPenalty, ref sharedMoney, ref sharedSlip, isCoop);
+                UseAutoConsumables(p);
+                return;
+            }
+
+            // Failed roll -> 30s mini-challenge rescue (quiet_zone_pass can extend timer)
+            double effMini = miniProb;
+            if (rng.NextDouble() >= effMini && p.Items.Contains("quiet_zone_pass")) {
+                p.Items.Remove("quiet_zone_pass");
+                effMini += 0.20;
+            }
+            if (rng.NextDouble() < effMini) {
                 ApplyPenalty(p, ev.MitigatedPenalty, ref sharedMoney, ref sharedSlip, isCoop);
             } else {
                 ApplyPenalty(p, ev.FailPenalty, ref sharedMoney, ref sharedSlip, isCoop);
@@ -332,25 +367,25 @@ namespace ExpresSim {
             var offer = new List<string>();
             for (int i = 0; i < 3; i++) offer.Add(ItemDeckPool[rng.Next(ItemDeckPool.Count)]);
 
-            // Priority: replacement_ticket if !HasTicket, then permanent items, then coffee/dictionary
+            // Priority: restore lost ticket, then legendary, then permanent rare, then utility/consumables
             if (!p.HasTicket && offer.Contains("replacement_ticket") && money >= 2) {
                 money -= 2;
                 p.HasTicket = true;
                 p.ItemsBought++;
             }
-            string[] priority = new string[] { "anc_headphones", "powerbank", "coffee_thermos", "pocket_dictionary", "schnitzel_kabanos" };
+            string[] priority = new string[] { "beer_crate", "soplica", "anc_headphones", "powerbank", "loyalty_card", "replacement_ticket", "coffee_thermos", "pocket_dictionary", "quiet_zone_pass", "schnitzel_kabanos" };
             foreach (var pref in priority) {
                 if (!offer.Contains(pref)) continue;
                 int cost = ItemCosts[pref];
                 if (money < cost) continue;
-                if ((pref == "anc_headphones" || pref == "powerbank") && p.Items.Contains(pref)) continue;
+                if ((pref == "anc_headphones" || pref == "powerbank" || pref == "soplica" || pref == "beer_crate") && p.Items.Contains(pref)) continue;
                 if (p.Items.Count >= InventoryCap) break;
-                // Balanced keeps at least 1 money reserve unless permanent item
-                if (strat == Strategy.Balanced && (pref != "anc_headphones" && pref != "powerbank") && money - cost < 1) continue;
+                if (strat == Strategy.Balanced && cost == 1 && money - cost < 1) continue;
                 money -= cost;
                 p.Items.Add(pref);
                 p.ItemsBought++;
-                break; // realistic 1 purchase per hub visit (or 2 if rich)
+                if (pref == "soplica" || pref == "beer_crate") p.BoughtLegendary = true;
+                break;
             }
             if (isCoop) sharedMoney = money; else p.Money = money;
         }
@@ -412,9 +447,25 @@ namespace ExpresSim {
                     if (team.Nerves == 0) { collapsed = true; break; }
 
                     // Main challenge
-                    if (rng.NextDouble() < skill.MainProb) {
+                    bool mainWon = (rng.NextDouble() < skill.MainProb);
+                    if (!mainWon && team.Items.Contains("quiet_zone_pass")) {
+                        team.Items.Remove("quiet_zone_pass");
+                        mainWon = (rng.NextDouble() < 0.15);
+                    }
+                    if (!mainWon && team.Items.Contains("replacement_ticket")) {
+                        team.Items.Remove("replacement_ticket");
+                        mainWon = (rng.NextDouble() < skill.MainProb);
+                    }
+                    if (mainWon) {
                         if (rng.NextDouble() < skill.BonusProb) {
-                            if (sharedMoney < MaxMoney) { sharedMoney++; team.BonusCoins++; }
+                            int gain = 1;
+                            if (team.Items.Contains("loyalty_card")) {
+                                team.Items.Remove("loyalty_card");
+                                gain = 2;
+                            }
+                            int added = Math.Min(MaxMoney - sharedMoney, gain);
+                            sharedMoney += added;
+                            team.BonusCoins += added;
                         }
                         sharedStep++;
                         RouteStep arrived = route.Steps[sharedStep];
@@ -483,10 +534,25 @@ namespace ExpresSim {
             if (p.NextMainDebuff) { effProb -= 0.25; p.NextMainDebuff = false; }
             if (effProb < 0.05) effProb = 0.05;
 
-            if (rng.NextDouble() < effProb) {
+            bool mainWon = (rng.NextDouble() < effProb);
+            if (!mainWon && p.Items.Contains("quiet_zone_pass")) {
+                p.Items.Remove("quiet_zone_pass");
+                mainWon = (rng.NextDouble() < 0.15);
+            }
+            if (!mainWon && p.Items.Contains("replacement_ticket")) {
+                p.Items.Remove("replacement_ticket");
+                mainWon = (rng.NextDouble() < effProb);
+            }
+            if (mainWon) {
                 if (rng.NextDouble() < skill.BonusProb && p.Money < MaxMoney) {
-                    p.Money++;
-                    p.BonusCoins++;
+                    int gain = 1;
+                    if (p.Items.Contains("loyalty_card")) {
+                        p.Items.Remove("loyalty_card");
+                        gain = 2;
+                    }
+                    int added = Math.Min(MaxMoney - p.Money, gain);
+                    p.Money += added;
+                    p.BonusCoins += added;
                 }
                 p.StepIndex++;
                 RouteStep arrived = route.Steps[p.StepIndex];
@@ -569,6 +635,36 @@ namespace ExpresSim {
                 sumRounds / games, 100.0 * sumZeroA / games, 100.0 * sumZeroB / games,
                 sumSabA / games, sumSabB / games, sumMissA / games, sumMissB / games,
                 sumMoneyA / games, sumMoneyB / games);
+        }
+
+        public string RunLegendaryReport(string routeId, SkillProfile skill, int games) {
+            RouteDef r = Routes[routeId];
+            int legGamesAOnly = 0, legWinsAOnly = 0, totalLegSeen = 0;
+            for (int g = 0; g < games; g++) {
+                PlayerState pA = new PlayerState { Money = StartingMoney, Nerves = StartingNerves, HasTicket = true };
+                PlayerState pB = new PlayerState { Money = StartingMoney, Nerves = StartingNerves, HasTicket = true };
+                int rounds = 0;
+                int winner = 0;
+                while (rounds < 50) {
+                    rounds++;
+                    StepDuelPlayer(pA, pB, r, skill, false, Strategy.Balanced, BranchPolicy.Calm);
+                    StepDuelPlayer(pB, pA, r, skill, false, Strategy.Balanced, BranchPolicy.Calm);
+                    bool doneA = (pA.StepIndex == r.Steps.Count - 1 && !pA.SkipNextTurn);
+                    bool doneB = (pB.StepIndex == r.Steps.Count - 1 && !pB.SkipNextTurn);
+                    if (doneA && doneB) { winner = (pA.Money + pA.Nerves >= pB.Money + pB.Nerves) ? 1 : 2; break; }
+                    if (doneA) { winner = 1; break; }
+                    if (doneB) { winner = 2; break; }
+                }
+                if (pA.BoughtLegendary || pB.BoughtLegendary) totalLegSeen++;
+                if (pA.BoughtLegendary && !pB.BoughtLegendary) {
+                    legGamesAOnly++;
+                    if (winner == 1) legWinsAOnly++;
+                }
+            }
+            double appearPct = 100.0 * totalLegSeen / games;
+            double winPct = legGamesAOnly > 0 ? (100.0 * legWinsAOnly / legGamesAOnly) : 0.0;
+            return string.Format("Legendary Impact (N={0}) | AppearedInGames: {1,4:F1}% | A-Bought-Leg-Only Games: {2} | WinRateWithLeg: {3,5:F1}%",
+                games, appearPct, legGamesAOnly, winPct);
         }
     }
 }
@@ -675,3 +771,6 @@ Write-Host ($engine.RunDuel("Hoarder vs Balanced",  "route_1a", "route_1a", $avg
 
 Write-Host "`n=== 5. SWITCH BRANCH STRESS-TEST (Mirror 1A, D20, Avg, N=$N) ===" -ForegroundColor Cyan
 Write-Host ($engine.RunDuel("Calm(Chal) vs Risky(Zeb)", "route_1a", "route_1a", $avg, $false, [ExpresSim.Strategy]::Balanced, [ExpresSim.Strategy]::Balanced, [ExpresSim.BranchPolicy]::Calm, [ExpresSim.BranchPolicy]::Risky, $N))
+
+Write-Host "`n=== 6. LEGENDARY ITEM IMPACT CHECK (N=5000) ===" -ForegroundColor Cyan
+Write-Host ($engine.RunLegendaryReport("route_1a", $avg, 5000))

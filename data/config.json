@@ -42,6 +42,37 @@
     "travel_chaos",
     "night_survival"
   ],
+  "itemRarities": [
+    "common",
+    "rare",
+    "legendary"
+  ],
+  "allowedEffectKinds": [
+    "restore_nerves",
+    "cancel_event",
+    "reroll",
+    "keep_bonus_with_options",
+    "extend_timer",
+    "roll_bonus",
+    "protect_eticket",
+    "waive_slip_once",
+    "reduce_nerve_loss",
+    "restore_ticket",
+    "swap_challenge",
+    "double_bonus_once",
+    "advantage",
+    "cancel_any_once"
+  ],
+  "rules": {
+    "critFailSkipsMiniChallenge": true,
+    "zeroNervesRollMode": "disadvantage",
+    "critSuccessRewards": {
+      "nerves": 3,
+      "randomItem": true,
+      "duelFreeSabotage": true,
+      "coopMoney": 2
+    }
+  },
   "activeDiceModel": "model_a_d20",
   "diceModels": {
     "model_a_d20": {

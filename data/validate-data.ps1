@@ -60,6 +60,12 @@ if ($errors.Count -gt 0) {
 $allowedTags = @($config.allowedTags)
 $difficultyLevels = @($config.difficultyLevels)
 $miniChallengePools = @($config.miniChallengePools)
+$itemRarities = @($config.itemRarities)
+$allowedEffectKinds = @($config.allowedEffectKinds)
+$validOrigins = @("CZ", "PL", "BOTH")
+if ($null -eq $config.rules -or $null -eq $config.rules.critFailSkipsMiniChallenge -or [string]::IsNullOrWhiteSpace($config.rules.zeroNervesRollMode) -or $null -eq $config.rules.critSuccessRewards) {
+    Add-Err "config.json: missing required 'rules' block"
+}
 $globalIds = @{}
 
 function Register-Id([string]$id, [string]$source) {
@@ -79,6 +85,12 @@ foreach ($item in $items) {
     Register-Id $item.id "items.json"
     Assert-Bilingual $item.name "items.json[$($item.id)].name"
     Assert-Bilingual $item.description "items.json[$($item.id)].description"
+    if ($itemRarities -notcontains $item.rarity) {
+        Add-Err "items.json[$($item.id)]: invalid or missing rarity '$($item.rarity)'"
+    }
+    if ($validOrigins -notcontains $item.origin) {
+        Add-Err "items.json[$($item.id)]: invalid or missing origin '$($item.origin)'"
+    }
     if ($null -eq $item.effects -or $item.effects.Count -eq 0) {
         Add-Err "items.json[$($item.id)]: missing 'effects' array"
     }
@@ -88,8 +100,8 @@ foreach ($item in $items) {
         }
     }
     foreach ($eff in $item.effects) {
-        if ([string]::IsNullOrWhiteSpace($eff.kind)) {
-            Add-Err "items.json[$($item.id)]: effect missing 'kind'"
+        if ([string]::IsNullOrWhiteSpace($eff.kind) -or ($allowedEffectKinds -notcontains $eff.kind)) {
+            Add-Err "items.json[$($item.id)]: invalid or missing effect kind '$($eff.kind)'"
         }
         if ($eff.tags) {
             foreach ($tag in $eff.tags) {
@@ -142,9 +154,11 @@ foreach ($pool in $miniChallengePools) {
 
 # 3. Validate Events
 $eventMap = @{}
+$eventCategories = @{}
 foreach ($ev in $events) {
     Register-Id $ev.id "events.json"
     $eventMap[$ev.id] = $ev
+    $eventCategories[$ev.category] = $true
     Assert-Bilingual $ev.title "events.json[$($ev.id)].title"
     Assert-Bilingual $ev.story "events.json[$($ev.id)].story"
     foreach ($tag in $ev.tags) {
@@ -185,11 +199,19 @@ foreach ($route in $routes) {
     foreach ($step in $route.steps) {
         if ($step.stationId -and (-not $stationMap.ContainsKey($step.stationId))) {
             Add-Err "idos-routes.json[$($route.id)] step $($step.stepIndex): unknown stationId '$($step.stationId)'"
+        } elseif ($step.stationId -and $step.hasShop -and (-not $stationMap[$step.stationId].hasShop)) {
+            Add-Err "idos-routes.json[$($route.id)] step $($step.stepIndex): hasShop is true, but station '$($step.stationId)' hasShop is false"
+        }
+        if ($step.eventCategory -and (-not $eventCategories.ContainsKey($step.eventCategory))) {
+            Add-Err "idos-routes.json[$($route.id)] step $($step.stepIndex): no events exist for category '$($step.eventCategory)'"
         }
         if ($step.branches) {
             foreach ($br in $step.branches) {
                 if (-not $stationMap.ContainsKey($br.stationId)) {
                     Add-Err "idos-routes.json[$($route.id)] step $($step.stepIndex) branch: unknown stationId '$($br.stationId)'"
+                }
+                if ($br.eventCategory -and (-not $eventCategories.ContainsKey($br.eventCategory))) {
+                    Add-Err "idos-routes.json[$($route.id)] step $($step.stepIndex) branch: no events exist for category '$($br.eventCategory)'"
                 }
             }
         }

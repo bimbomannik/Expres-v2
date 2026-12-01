@@ -1,6 +1,8 @@
 [
   {
     "id": "coffee_thermos",
+    "rarity": "common",
+    "origin": "BOTH",
     "cost": 1,
     "usage": "consumable",
     "copiesInDeck": 3,
@@ -22,10 +24,12 @@
   },
   {
     "id": "schnitzel_kabanos",
+    "rarity": "common",
+    "origin": "BOTH",
     "cost": 1,
     "usage": "consumable",
     "copiesInDeck": 3,
-    "tags": ["food", "nerves", "passenger"],
+    "tags": ["food", "nerves", "passenger", "crowd"],
     "effects": [
       {
         "kind": "restore_nerves",
@@ -34,7 +38,7 @@
       },
       {
         "kind": "cancel_event",
-        "tags": ["passenger"],
+        "tags": ["passenger", "crowd"],
         "orGroup": 1
       }
     ],
@@ -43,23 +47,27 @@
       "pl": "Kotlet w folii / Kabanos"
     },
     "description": {
-      "cz": "Jednorázově obnoví +1 Nerv, nebo automaticky odvrátí 1 event se spolucestujícím.",
-      "pl": "Jednorazowo przywraca +1 Nerw lub automatycznie anuluje 1 wydarzenie ze współpasażerem."
+      "cz": "Jednorázově obnoví +1 Nerv, nebo automaticky odvrátí 1 event se spolucestujícím či davem.",
+      "pl": "Jednorazowo przywraca +1 Nerw lub automatycznie anuluje 1 wydarzenie ze współpasażerem albo tłumem."
     }
   },
   {
     "id": "pocket_dictionary",
+    "rarity": "common",
+    "origin": "BOTH",
     "cost": 1,
     "usage": "consumable",
     "copiesInDeck": 3,
     "tags": ["lang", "ticket_office", "conductor"],
     "effects": [
       {
-        "kind": "roll_bonus",
-        "value": 4,
-        "value2d6": 2,
+        "kind": "reroll",
         "tags": ["ticket_office", "conductor", "lang"],
-        "once": true
+        "orGroup": 1
+      },
+      {
+        "kind": "keep_bonus_with_options",
+        "orGroup": 1
       }
     ],
     "name": {
@@ -67,12 +75,37 @@
       "pl": "Rozmówki kieszonkowe CZ/PL"
     },
     "description": {
-      "cz": "Jednorázově přidá +4 k hodu (+2 u 2×D6) u pokladny, průvodčího nebo jazykového eventu.",
-      "pl": "Jednorazowo daje +4 do rzutu (+2 przy 2×K6) przy kasie, konduktorze lub wydarzeniu językowym."
+      "cz": "Jednorázově přehoď neúspěšný hod u pokladny/průvodčího/jazyka, nebo u karty s A/B/C získej +1 Peníz bonus i po přečtení možností.",
+      "pl": "Jednorazowo przerzuć nieudany rzut przy kasie/konduktorze/języku lub zachowaj bonus +1 Moneta nawet po przeczytaniu opcji A/B/C."
+    }
+  },
+  {
+    "id": "quiet_zone_pass",
+    "rarity": "common",
+    "origin": "BOTH",
+    "cost": 1,
+    "usage": "consumable",
+    "copiesInDeck": 3,
+    "tags": ["nerves", "noise"],
+    "effects": [
+      {
+        "kind": "extend_timer",
+        "value": 30
+      }
+    ],
+    "name": {
+      "cz": "Místenka do tichého oddílu",
+      "pl": "Miejscówka w strefie ciszy"
+    },
+    "description": {
+      "cz": "Jednorázově přidá +30 s (1 otočení hodin navíc) na jakýkoli hlavní úkol nebo krizovou mini-výzvu.",
+      "pl": "Jednorazowo dodaje +30 s (1 dodatkowe obrócenie klepsydry) na dowolne zadanie główne lub kryzysowe."
     }
   },
   {
     "id": "powerbank",
+    "rarity": "rare",
+    "origin": "BOTH",
     "cost": 2,
     "usage": "permanent",
     "copiesInDeck": 2,
@@ -104,6 +137,8 @@
   },
   {
     "id": "anc_headphones",
+    "rarity": "rare",
+    "origin": "BOTH",
     "cost": 2,
     "usage": "permanent",
     "copiesInDeck": 2,
@@ -132,22 +167,104 @@
   },
   {
     "id": "replacement_ticket",
+    "rarity": "rare",
+    "origin": "BOTH",
     "cost": 2,
-    "usage": "ticket_slot",
+    "usage": "consumable",
     "copiesInDeck": 2,
-    "tags": ["ticket"],
+    "tags": ["ticket", "transfer"],
     "effects": [
       {
-        "kind": "restore_ticket"
+        "kind": "restore_ticket",
+        "orGroup": 1
+      },
+      {
+        "kind": "swap_challenge",
+        "orGroup": 1
       }
     ],
     "name": {
-      "cz": "Náhradní jízdenka",
-      "pl": "Bilet zastępczy"
+      "cz": "Flexi jízdenka",
+      "pl": "Bilet Flexi"
     },
     "description": {
-      "cz": "Nahradí ztracenou startovní jízdenku v příslušném slotu. Chrání před pokutou u revizora.",
-      "pl": "Zastępuje utracony bilet startowy w osobnym slocie. Chroni przed mandatem u konduktora."
+      "cz": "Jednorázově nahradí ztracenou jízdenku, nebo ti dovolí zahodit nepříjemnou kartu hlavního úkolu a líznout si novou.",
+      "pl": "Jednorazowo zastępuje utracony bilet lub pozwala odrzucić niewygodną kartę zadania głównego i dobrać nową."
+    }
+  },
+  {
+    "id": "loyalty_card",
+    "rarity": "rare",
+    "origin": "BOTH",
+    "cost": 2,
+    "usage": "consumable",
+    "copiesInDeck": 2,
+    "tags": ["ticket_office", "nerves"],
+    "effects": [
+      {
+        "kind": "double_bonus_once",
+        "value": 1
+      }
+    ],
+    "name": {
+      "cz": "In Karta / PKP Věrnostní karta",
+      "pl": "In Karta / Karta lojalnościowa PKP"
+    },
+    "description": {
+      "cz": "Jednorázově při příštím získání +1 Peníze za výjimečný výkon dostaneš +1 Peníz navíc (nebo slevu 1 Peníz na nákup/sabotáž).",
+      "pl": "Jednorazowo przy następnym bonusie +1 Moneta za wyjątkowy wynik otrzymujesz +1 Monetę dodatkowo (lub zniżkę 1 Moneta na zakup/sabotaż)."
+    }
+  },
+  {
+    "id": "soplica",
+    "rarity": "legendary",
+    "origin": "PL",
+    "cost": 3,
+    "usage": "permanent",
+    "copiesInDeck": 1,
+    "tags": ["nerves", "night", "passenger"],
+    "effects": [
+      {
+        "kind": "advantage"
+      },
+      {
+        "kind": "restore_nerves",
+        "value": 3,
+        "requiresDiscard": true
+      }
+    ],
+    "name": {
+      "cz": "Soplica (oříšková / višňová)",
+      "pl": "Soplica (orzech laskowy / wiśniowa)"
+    },
+    "description": {
+      "cz": "LEGENDÁRNÍ (PL): Trvalá Výhoda (Advantage — házíš 2 kostkami a bereš vyšší) na všechny hody. Navíc ji můžeš kdykoli vypít/odhodit pro okamžitých +3 Nervy.",
+      "pl": "LEGENDARNY (PL): Stała Przewaga (Advantage — rzucasz 2 kośćmi i wybierasz wyższy wynik) na wszystkie rzuty. Możesz ją też wypić/odrzucić dla natychmiastowych +3 Nerwów."
+    }
+  },
+  {
+    "id": "beer_crate",
+    "rarity": "legendary",
+    "origin": "CZ",
+    "cost": 3,
+    "usage": "permanent",
+    "copiesInDeck": 1,
+    "tags": ["passenger", "crowd", "conductor"],
+    "effects": [
+      {
+        "kind": "advantage"
+      },
+      {
+        "kind": "cancel_any_once"
+      }
+    ],
+    "name": {
+      "cz": "Basa piv",
+      "pl": "Skrzynka czeskiego piwa"
+    },
+    "description": {
+      "cz": "LEGENDÁRNÍ (CZ): Trvalá Výhoda (Advantage — házíš 2 kostkami a bereš vyšší) na všechny hody. Navíc 1× za hru uplatíš celé kupé či průvodčího a přeskočíš libovolný event nebo Sabotáž bez hodu.",
+      "pl": "LEGENDARNY (CZ): Stała Przewaga (Advantage — rzucasz 2 kośćmi i wybierasz wyższy wynik) na wszystkie rzuty. Ponadto 1× na grę przekupujesz przedział lub konduktora i omijasz dowolne wydarzenie lub Sabotaż bez rzutu."
     }
   }
 ]

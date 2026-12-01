@@ -45,7 +45,7 @@ CENA_DUEL_SABOTAZE: 2        # v Penězích (nebo zdarma při kritickém úspěc
 - **Ztráta:** Pokažené eventy, noční čekání, platba Skluzu na přestupu, placení bez peněz.
 - **Obnova:** Káva/jídlo, kritický úspěch kostkou.
 - **Stav `0` (Zkrat):**
-  - Hráč má postih `-2` ke všem hodům kostkou (předměty z inventáře ale **smí** používat dál).
+  - Hráč má **Nevýhodu (Disadvantage)** ke všem hodům kostkou (hází 2 kostkami a bere nižší výsledek; proti Výhodě z Legendárního předmětu se vyruší na normální hod 1 kostkou). Předměty z inventáře ale **smí** používat dál.
   - V **Duelu** má hráč s `0 Nervy` zkrácený čas na hlavní úkol z `60 s` na `30 s` (`TIMER_KRATKY`), dokud si neobnoví aspoň `1 Nerv`.
   - Pokud v **Coopu** klesnou **Nervy týmu** na `0`, tým okamžitě prohrává.
 
@@ -57,13 +57,20 @@ CENA_DUEL_SABOTAZE: 2        # v Penězích (nebo zdarma při kritickém úspěc
 ### Inventář (Předměty)
 - Hráč má slot na **Jízdenku** + max. **4 běžné předměty**.
 - **Získávání:** Ve stanicích označených jako *Velký uzel* je odkrytá nabídka 3 karet předmětů ke koupi. Předmět lze získat i za kritický úspěch na kostce.
-- **Základní sada předmětů pro MVP (srovnaná cena vs. síla):**
-  - *Termoska s kávou (`1 Peníz`):* Jednorázově `+2 Nervy`.
-  - *Řízek v alobalu / Kabanos (`1 Peníz`):* Jednorázově `+1 Nerv` nebo automatické odvrácení 1 eventu se spolucestujícím.
-  - *Kapesní slovníček CZ/PL (`1 Peníz`):* Jednorázově přidá `+4` k hodu (`+2` u 2×D6) u pokladny, průvodčího nebo jazykového eventu.
-  - *Powerbanka (`2 Peníze`):* Trvalý bonus `+3` při přestupových a orientačních hodech (`+2` u 2×D6), chrání e-jízdenku před vybitím mobilu a **1× za hru smaže `1 Skluz` na přestupu zdarma**.
-  - *Sluchátka s ANC (`2 Peníze`):* Trvalý bonus `+3` proti hlukovým, davovým a nočním eventům (`+2` u 2×D6) a **snižuje každou ztrátu Nervů z eventů o `1`** (min. `0`).
-  - *Náhradní jízdenka (`2 Peníze`):* Lze dokoupit ve Velkém uzlu, pokud hráč o startovní jízdenku přišel v průběhu eventu (jinak při kontrole pokuta `3 Peníze + 1 Skluz`).
+- **Sada předmětů pro MVP (10 druhů / 22 karet, rozdělené podle rarit):**
+
+| Rarita | Předmět | Cena | Počet | Efekt |
+| :--- | :--- | :---: | :---: | :--- |
+| **Common** | *Termoska s kávou* | `1` | 3× | Jednorázově `+2 Nervy`. |
+| **Common** | *Řízek v alobalu / Kabanos* | `1` | 3× | Jednorázově `+1 Nerv`, nebo odvrátí 1 event se spolucestujícím/davem. |
+| **Common** | *Kapesní slovníček CZ/PL* | `1` | 3× | Jednorázový přehoz (`reroll`) u pokladny/průvodčího/jazyka, nebo ponechá `+1 Peníz` bonus i s A/B/C. |
+| **Common** | *Místenka do tichého oddílu* | `1` | 3× | Jednorázově `+30 s` (1 otočení hodin navíc) na jakýkoli hlavní úkol nebo mini-výzvu. |
+| **Rare** | *Powerbanka* | `2` | 2× | Trvalý bonus `+3` (`+2` u 2×D6) na přestup/navigaci/tech, chrání e-jízdenku a 1× smaže `1 Skluz` zdarma. |
+| **Rare** | *Sluchátka s ANC* | `2` | 2× | Trvalý bonus `+3` (`+2` u 2×D6) na hluk/dav/noc a snižuje ztrátu Nervů z eventů o `1`. |
+| **Rare** | *Flexi jízdenka* | `2` | 2× | Nahradí ztracenou jízdenku, nebo zahodí nepříjemný hlavní úkol a lízne nový. |
+| **Rare** | *In Karta / PKP Věrnostní* | `2` | 2× | Jednorázově zdvojnásobí příští Earning bonus (`+1 Peníz` navíc) nebo zlevní nákup/sabotáž o `1`. |
+| **Legendary** | *Soplica (PL)* | `3` | 1× | **Trvalá Výhoda (Advantage — 2 kostky, bereš vyšší)** na všechny hody; kdykoli lze vypít/odhodit pro `+3 Nervy`. |
+| **Legendary** | *Basa piv (CZ)* | `3` | 1× | **Trvalá Výhoda (Advantage — 2 kostky, bereš vyšší)** na všechny hody + 1× za hru přeskočí libovolný event nebo Sabotáž bez hodu. |
 
 ---
 
@@ -77,7 +84,7 @@ Každé políčko na herním plánu je **reálná železniční stanice** — na
 3. **Provozní / Hraniční uzel (`⚡`)** — pevný provozní nebo hraniční event (přepřah lokomotivy, výměna vagónů, výměna čety ČD/PKP, kontrola jízdenek).
 4. **Výhybka (Větvení trasy)** — místo, kde se trasa dělí na dvě větve stejné délky s jasným rozdílem rizika:
    - *Klidná větev:* bez symbolu `⚡`.
-   - *Riziková větev:* má povinný symbol `⚡`, ale při jeho zvládnutí získá hráč `+1 Peníz` nebo `+1 Nerv`.
+   - *Riziková větev:* má povinný symbol `⚡`, ale při jeho zvládnutí získá hráč odměnu (např. `+1 Peníz`).
 
 ---
 
@@ -138,7 +145,8 @@ Hráč má v každém kole šanci postoupit o 1 krok po svém itineráři. Event
    - Leží-li před tebou soupeřova **Duelová sabotáž**, vyhodnoť ji **místo** běžného eventu (nikdy se neřeší dva eventy v jednom kole).
    - Otoč kartu eventu a hoď kostkou proti obtížnosti na kartě (+ bonusy předmětů):
      - *Úspěch:* Vyvázneš bez postihu.
-     - *Neúspěch:* Hrozí postih z karty (`-Peníze`, `-Nervy` nebo `+1 Skluz`). Můžeš ho zkusit odvrátit okamžitou **mini-challenge (`30 s`)** z karty eventu:
+     - *Kritický neúspěch (`1` na D20 / `2` na 2×D6):* Okamžitě aplikuješ plný postih **bez 30s záchranné mini-výzvy**.
+     - *Běžný neúspěch:* Hrozí postih z karty (`-Peníze`, `-Nervy` nebo `+1 Skluz`). Můžeš ho zkusit odvrátit okamžitou **mini-challenge (`30 s`)** z balíčku Krizových výzev:
        - *Splněno:* Postih je odvrácen (nebo snížen dle karty).
        - *Nesplněno:* Aplikuje se plný postih.
 2. **Hlavní úkol kola (Pohyb o 1 krok itineráře — `60 s` / při `0` Nervech v Duelu `30 s`):**
@@ -155,7 +163,8 @@ flowchart TD
     B -- Ne --> F["2. Hlavní úkol kola (60 s)"]
     B -- Ano --> C["Otoč Event / Sabotáž a hoď kostkou (+ předměty)"]
     C -- Úspěch --> F
-    C -- Neúspěch --> D["Mini-challenge z eventu (30 s)"]
+    C -- "Krit. neúspěch (1 / 2)" --> E2
+    C -- "Běžný neúspěch" --> D["Krizová mini-challenge (30 s)"]
     D -- Splněno --> E1["Postih odvrácen / zmírněn"] --> F
     D -- Nesplněno --> E2["Plný postih na zdroje"] --> F
     F -- Úspěch --> G["+1 krok itineráře (na přestupu / v cíli kontrola Skluzu)"]
@@ -182,8 +191,8 @@ Karty uvádějí pouze štítek obtížnosti (`EASY`, `MEDIUM`, `HARD`, `EXTREME
 | `HARD` | **16+** (25 %) | **9+** (28 %) |
 | `EXTREME` | **18+** (15 %) | **10+** (17 %) |
 
-- **Kritické selhání (`1` na D20 / `2` na 2×D6):** Vždy neúspěch (i s bonusy) + nepříjemný detail dle karty.
-- **Kritický úspěch (`20` na D20 / `12` na 2×D6):** Vždy okamžitý úspěch + **vyber 1 odměnu**: `+1 Nerv`, náhodný předmět, nebo v Duelu *Sabotáž zdarma*. *(Pozn.: Při přepnutí na 2×D6 se bonusy trvalých předmětů omezují na max. `+2`.)*
+- **Kritické selhání / Critical Miss (`1` na D20 / `2` na 2×D6):** Vždy neúspěch (i s bonusy) a **okamžitý plný postih z eventu bez možnosti 30s záchranné mini-výzvy**.
+- **Kritický úspěch (`20` na D20 / `12` na 2×D6):** Vždy okamžitý úspěch + **vyber 1 vyrovnanou odměnu**: **`+3 Nervy`**, náhodný předmět, nebo v Duelu *Sabotáž zdarma* / v Coopu **`+2 Peníze`**. *(Pozn.: Při přepnutí na 2×D6 se bonusy trvalých předmětů omezují na max. `+2`.)*
 
 ---
 
@@ -245,6 +254,7 @@ Každá karta má režim **`mode`**:
   - `mini-challenges.json` — náhodné 30s krizové výzvy rozdělené do 4 okruhů (`railway`, `language`, `travel_chaos`, `night_survival`).
   - `challenges/core.json` + `challenges/region-*.json` — karty hlavních úkolů (`tandem` / `shared`, vč. `solo1v1` varianty).
   - `validate-data.ps1` — automatický validátor JSON schémat, tagů, referencí a duelové symetrie.
+  - `simulate-balance.ps1` — Monte Carlo simulátor balancu (PowerShell + C#) testující Coop, Duel, ekonomiku, itemy i raritní dopad.
 - `print/` — generátor PDF archů z `data/` (karty, IDOS jízdenky, mapa).
 - `app/` — webová verze hry čtoucí přímo `data/`.
 - `3D/` — modely figurek vlaků a žetonů.
@@ -253,7 +263,7 @@ Každá karta má režim **`mode`**:
 
 ## 11. Rozsah MVP a 1. playtest
 
-- **Obsah prototypu:** Mapa pokrývající `Spoj 1A` a `Spoj 1B`, `2` IDOS karty, `6` druhů předmětů, `26` hlavních úkolů (`16 Core` + `10` regionálních), `16` eventů (vč. Bohumína, noční Wrocławi a `4` duelových sabotáží) a `22` krizových mini-výzev.
+- **Obsah prototypu:** Mapa pokrývající `Spoj 1A` a `Spoj 1B`, `2` IDOS karty, `10` druhů předmětů (`4 Common`, `4 Rare`, `2 Legendary` — celkem 22 karet), `26` hlavních úkolů (`16 Core` + `10` regionálních), `16` eventů (vč. Bohumína, noční Wrocławi a `4` duelových sabotáží) a `22` krizových mini-výzev.
 - **Co ověřit po 1. hře:**
   1. Je `11 kroků` ideální délka na 30–45 minut?
   2. Stačí startovní `4 Peníze` a `6 Nervů` spolu s Earning systémem (`+1 Peníz` za výjimečný výkon) a limitem `18 kol` v Coopu?
